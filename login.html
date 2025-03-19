@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipxpeed - Login</title>
+
+    <link href="assets/img/minilogo.png" rel="icon">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+            font-family: Arial, sans-serif;
+            color: #4a4a4a;
+        }
+        .container-fluid {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .row {
+            width: 100%;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+        }
+        .left-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #124265, #12426594, #12426552, #12426521);
+            text-align: center;
+            padding: 50px;
+        }
+        .left-section p {
+            font-size: 1.2rem;
+            color: #6c757d;
+            max-width: 400px;
+        }
+        .right-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow-y: auto;
+            padding-top: 100px;
+            background: white;
+        }
+        .login-form {
+            width: 100%;
+            padding: 50px;
+            background: white;
+            border-radius: 8px;
+        }
+        .form-control {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            color: #4a4a4a;
+        }
+        .form-control::placeholder {
+            color: rgba(0, 0, 0, 0.5);
+        }
+        .form-control:focus {
+            box-shadow: none;
+            outline: none;
+            border-color: rgba(0, 0, 0, 0.8);
+        }
+        label {
+            color: #4a4a4a;
+            font-weight: semibold;
+            font-size: 13px;
+        }
+        a:hover {
+            color: #124265;
+            text-decoration: none;
+        }
+        .btn-dark {
+            background: black;
+            color: white;
+            font-weight: bold;
+            border: none;
+        }
+        .btn-dark:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        .sideline {
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .form-group input::placeholder {
+          font-size: 13px;
+
+        }
+        .form-control, option{
+          font-size: 13px;
+
+        }
+    </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row no-gutters shadow-lg">
+        <div class="col-md-6 left-section">
+          <img src="./assets/img/newlogo-bg.png" alt="Shipxpeed Logo">
+          <p>Fast and reliable shipping solutions for your business. Experience seamless logistics with Shipxpeed.</p>
+        </div>
+        <div class="col-md-6 right-section">
+          <div class="login-form">
+              <h3 class="">Login to Shipxpeed</h3>
+              <p class="mb-4"> Log in to your account to continue.
+              </p>
+              <form>
+                  <div class="form-group pb-3">
+                      <label for="exampleInputEmail1">Email or Phone</label>
+                      <input type="email" placeholder="Enter your email" class="form-control" id="exampleInputEmail1">   
+                  </div>
+                  <div class="form-group pb-3">
+                      <label for="exampleInputPassword1">Password</label>
+                      <input type="password" placeholder="Enter your password" class="form-control" id="exampleInputPassword1">
+                  </div>
+                  <div class="d-flex align-items-center justify-content-between">
+                      <div class="d-flex align-items-center">
+                          <input type="checkbox" id="rememberMe"/> 
+                          <label for="rememberMe" class="pl-2 mb-0">Remember Me</label>
+                      </div>
+                      <div><a href="#">Forgot Password?</a></div>
+                  </div>
+                  <div class="pb-2 mt-4">
+                     <a href="/dashboard/dashboard.html" class="text-white"> <button type="submit" class="btn btn-dark w-100 mt-2"> Submit </a></button>
+                  </div>
+              </form>
+              <div class="sideline">OR</div>
+              <div class="pt-4 text-center">
+                 New to Shipxpeed? <a href="/register.html">Create an account</a>
+              </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

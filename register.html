@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipxpeed - Register</title>
+
+    <link href="assets/img/minilogo.png" rel="icon">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+            font-family: Arial, sans-serif;
+            color: #4a4a4a; /* Gray-600 text color */
+        }
+        .container-fluid {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .row {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            margin: 0;
+        }
+        .left-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #124265, #12426594, #12426552, #12426521);
+            text-align: center;
+            padding: 50px;
+        }
+        .left-section p {
+            font-size: 1.2rem;
+            color: #6c757d;
+            max-width: 400px;
+        }
+        .right-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+            overflow-y: auto;     
+            padding-top: 100px;
+        }
+        .register-form {
+            width: 100%;
+            padding: 70px;
+            background: white;
+            overflow: auto;
+            color: #4a4a4a; /* Gray-600 text color */
+        }
+        .form-control {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            color: #4a4a4a; /* Gray-600 */
+        }
+        .form-control::placeholder {
+            color: rgba(0, 0, 0, 0.5);
+        }
+        .form-control:focus {
+            box-shadow: none;
+            border-color: rgba(0, 0, 0, 0.6);
+        }
+        label{
+            color: #4a4a4a; /* Gray-600 */
+            font-weight: semibold;
+            font-size: 13px;
+        }
+        .btn-dark {
+            background: black;
+            color: white;
+            font-weight: bold;
+        }
+        .btn-dark:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        .form-group input::placeholder {
+          font-size: 13px;
+
+        }
+        .form-control, option{
+          font-size: 13px;
+
+        }
+    </style>
+</head>
+<body>
+
+  <div class="container-fluid">
+    <div class="row no-gutters shadow-lg">
+        <div class="col-md-6 left-section">
+          <img src="./assets/img/newlogo-bg.png" alt="Shipxpeed Logo">
+          <p>Fast and reliable shipping solutions for your business. Experience seamless logistics with Shipxpeed.</p>
+        </div>
+
+        <div class="col-md-6 right-section">
+          <div class="register-form">
+              <h3 class=" ">Register to Shipxpeed</h3>
+              <p class="mb-4">Register to start using Shipmozo</p>
+              <form>
+                  <div class="form-group pb-2">
+                      <label>User Type</label>
+                      <select class="form-control">
+                          <option>Individual</option>
+                          <option>Business</option>
+                      </select>
+                  </div>
+                  <div class="form-group pb-2">
+                      <label>Name</label>
+                      <input type="text" placeholder="Enter your name" class="form-control">
+                  </div>
+                  <div class="form-group pb-2">
+                      <label>Email</label>
+                      <input type="email" placeholder="Enter your email" class="form-control">
+                  </div>
+                  <div class="form-group pb-2">
+                      <label>Phone Number</label>
+                      <input type="text" placeholder="Enter your phone number" class="form-control">
+                  </div>
+                  <div class="form-group pb-2">
+                      <label>Password</label>
+                      <input type="password" placeholder="Enter your password" class="form-control">
+                  </div>
+                  <div class="form-group pb-2">
+                      <label>Confirm Password</label>
+                      <input type="password" placeholder="Confirm your password" class="form-control">
+                  </div>
+                  <div class="form-group pb-2">
+                      <input type="checkbox" id="terms" required>
+                      <label for="terms">I agree to the <a href="#">terms and conditions</a></label>
+                  </div>
+                  <button type="submit" class="btn btn-dark w-100 mt-3">Register</button>
+              </form>
+              <div class="pt-3 text-center">
+                 Already have an account? <a href="/login.html">Login</a>
+              </div>
+          </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

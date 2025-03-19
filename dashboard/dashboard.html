@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- [Head] start -->
+
+
+<!-- Mirrored from themewagon.github.io/Mantis-Bootstrap/dashboard/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 12 Mar 2025 08:14:08 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <title>Shipxpeed dashboard</title>
+  <!-- [Meta] -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Mantis is made using Bootstrap 5 design framework. Download the free admin template & use it for your project.">
+  <meta name="keywords" content="Mantis, Dashboard UI Kit, Bootstrap 5, Admin Template, Admin Dashboard, CRM, CMS, Bootstrap Admin Template">
+  <meta name="author" content="CodedThemes">
+
+  <!-- [Favicon] icon -->
+  <link rel="icon" href="/dashboard-asset/images/minilogo.png" type="image/x-icon"> <!-- [Google Font] Family -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" id="main-font-link">
+<!-- [Tabler Icons] https://tablericons.com -->
+<link rel="stylesheet" href="../dashboard-asset/fonts/tabler-icons.min.css" >
+<!-- [Feather Icons] https://feathericons.com -->
+<link rel="stylesheet" href="../dashboard-asset/fonts/feather.css" >
+<!-- [Font Awesome Icons] https://fontawesome.com/icons -->
+<link rel="stylesheet" href="../dashboard-asset/fonts/fontawesome.css" >
+<!-- [Material Icons] https://fonts.google.com/icons -->
+<link rel="stylesheet" href="../dashboard-asset/fonts/material.css" >
+<!-- [Template CSS Files] -->
+<link rel="stylesheet" href="../dashboard-asset/css/style.css" id="main-style-link" >
+<link rel="stylesheet" href="../dashboard-asset/css/style-preset.css" >
+
+</head>
+<!-- [Head] end -->
+<!-- [Body] Start -->
+<style>
+  .tbl-card {
+    min-height: 400px; /* Ensuring both cards have the same height */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers the content */
+  }
+
+  .table-responsive {
+    flex-grow: 1;
+  }
+
+  .no-data {
+    text-align: center;
+    font-size: 18px;
+    color: #777;
+    padding: 50px 0;
+  }
+
+  .shipment-status {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+  }
+
+  .badge {
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 20px;
+    font-weight: bold;
+  }
+
+  .badge-delivered {
+    background-color: #28a745;
+    color: white;
+  }
+
+  .badge-rto {
+    background-color: #dc3545;
+    color: white;
+  }
+
+  .badge-ndr {
+    background-color: #ffc107;
+    color: black;
+  }
+</style>
+<body data-pc-preset="preset-1" data-pc-direction="ltr" data-pc-theme="light">
+  <!-- [ Pre-loader ] start -->
+<div class="loader-bg">
+  <div class="loader-track">
+    <div class="loader-fill"></div>
+  </div>
+</div>
+<!-- [ Pre-loader ] End -->
+ <!-- [ Sidebar Menu ] start -->
+<nav class="pc-sidebar">
+  <div class="navbar-wrapper">
+    <div class="m-header">
+      <a href="index.html" class="b-brand text-primary">
+        <!-- ========   Change your logo from here   ============ -->
+        <img src="../dashboard-asset//images/newlogo1.PNG" >
+      </a>
+    </div>
+    <div class="navbar-content">
+      <ul class="pc-navbar p-3">
+        <!-- Dashboard -->
+        <li class="pc-item active ">
+          <a href="index.html" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-dashboard"></i></span>
+            <span class="pc-mtext">Dashboard</span>
+          </a>
+        </li>
+      
+        <!-- Orders -->
+        <li class="pc-item">
+          <a href="orders.html" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-shopping-cart"></i></span>
+            <span class="pc-mtext">Orders</span>
+          </a>
+        </li>
+      
+        <!-- NDR -->
+        <li class="pc-item">
+          <a href="ndr.html" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-alert-circle"></i></span>
+            <span class="pc-mtext">NDR</span>
+          </a>
+        </li>
+      
+        <li class="pc-item pc-hasmenu">
+          <a href="#!" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-wallet"></i></span>
+            <span class="pc-mtext">Billings</span>
+            <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+          </a>
+          <ul class="pc-submenu">
+            <li class="pc-subitem"><a class="pc-sublink" href="Passbook.html"><i class="ti ti-book"></i> <span class="menu-text ">Passbook</span></a></li>
+            <li class="pc-subitem"><a class="pc-sublink" href="cod-remittance.html"><i class="ti ti-credit-card"></i> <span class="menu-text">COD Remittance</span></a></li>
+            <li class="pc-subitem"><a class="pc-sublink" href="shipping-charges.html"><i class="ti ti-truck"></i> <span class="menu-text">Shipping Charges</span></a></li>
+            <li class="pc-subitem"><a class="pc-sublink" href="all-recharges.html"><i class="ti ti-receipt"></i> <span class="menu-text">All Recharges</span></a></li>
+            <li class="pc-subitem"><a class="pc-sublink" href="invoice.html"><i class="ti ti-file-invoice"></i> <span class="menu-text">Invoices</span></a></li>
+            <li class="pc-suvitem"><a class="pc-sublink" href="credit-receipts.html"><i class="ti ti-receipt-tax"></i> <span class="menu-text">Credit Receipts</span></a></li>
+          </ul>
+        </li>
+        
+      
+        <!-- Tools Dropdown -->
+        <li class="pc-item pc-hasmenu">
+          <a href="#!" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-settings"></i></span>
+            <span class="pc-mtext">Tools</span>
+            <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+          </a>
+          <ul class="pc-submenu">
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-calculator"></i> Rate Calculator</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-list"></i> Shipment Price List</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-clock"></i> Activity Logs</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-package"></i> Courier Manage</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-download"></i> Report Download</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-search"></i> Track Order</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-scale"></i> Weight Discrepancy</a></li>
+          </ul>
+        </li>
+      
+        <!-- Reports Dropdown -->
+        <li class="pc-item pc-hasmenu">
+          <a href="#!" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-file-report"></i></span>
+            <span class="pc-mtext">Reports</span>
+            <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+          </a>
+          <ul class="pc-submenu">
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-file"></i> Shipment Reports</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-file-text"></i> Orders Reports</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-alert-circle"></i> NDR Reports</a></li>
+          </ul>
+        </li>
+      
+        
+      
+        <!-- Others Dropdown -->
+        <li class="pc-item pc-hasmenu">
+          <a href="#!" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-dots-circle-horizontal"></i></span>
+            <span class="pc-mtext">Others</span>
+            <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+          </a>
+          <ul class="pc-submenu">
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-link"></i> Order Channels</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-user"></i> Customers</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-package"></i> Products</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-tag"></i> Product HSN</a></li>
+            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-tag"></i> Order Tags</a></li>
+          </ul>
+        </li>
+      </ul>
+      
+      
+    </div>
+  </div>
+</nav>
+<!-- [ Sidebar Menu ] end --> <!-- [ Header Topbar ] start -->
+<header class="pc-header">
+  <div class="header-wrapper"> <!-- [Mobile Media Block] start -->
+<div class="me-auto pc-mob-drp">
+  <ul class="list-unstyled">
+    <!-- ======= Menu collapse Icon ===== -->
+    <li class="pc-h-item pc-sidebar-collapse">
+      <a href="#" class="pc-head-link ms-0" id="sidebar-hide">
+        <i class="ti ti-menu-2"></i>
+      </a>
+    </li>
+    <li class="pc-h-item pc-sidebar-popup">
+      <a href="#" class="pc-head-link ms-0" id="mobile-collapse">
+        <i class="ti ti-menu-2"></i>
+      </a>
+    </li>
+    <li class="dropdown pc-h-item d-inline-flex d-md-none">
+      <a
+        class="pc-head-link dropdown-toggle arrow-none m-0"
+        data-bs-toggle="dropdown"
+        href="#"
+        role="button"
+        aria-haspopup="false"
+        aria-expanded="false"
+      >
+        <i class="ti ti-search"></i>
+      </a>
+      <div class="dropdown-menu pc-h-dropdown drp-search">
+        <form class="px-3">
+          <div class="form-group mb-0 d-flex align-items-center">
+            <i data-feather="search"></i>
+            <input type="search" class="form-control border-0 shadow-none" placeholder="Search here. . .">
+          </div>
+        </form>
+      </div>
+    </li>
+    <li class="pc-h-item d-none d-md-inline-flex">
+      <form class="header-search">
+        <i data-feather="search" class="icon-search"></i>
+        <input type="search" class="form-control" placeholder="Search here. . .">
+      </form>
+    </li>
+  </ul>
+</div>
+<!-- [Mobile Media Block end] -->
+<div class="ms-auto">
+  <ul class="list-unstyled">
+    <li class="dropdown pc-h-item">
+      <a
+        class="pc-head-link dropdown-toggle arrow-none me-0"
+        data-bs-toggle="dropdown"
+        href="#"
+        role="button"
+        aria-haspopup="false"
+        aria-expanded="false"
+      >
+        <i class="ti ti-mail"></i>
+      </a>
+      <div class="dropdown-menu dropdown-notification dropdown-menu-end pc-h-dropdown">
+        <div class="dropdown-header d-flex align-items-center justify-content-between">
+          <h5 class="m-0">Message</h5>
+          <a href="#!" class="pc-head-link bg-transparent"><i class="ti ti-x text-danger"></i></a>
+        </div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-header px-0 text-wrap header-notification-scroll position-relative" style="max-height: calc(100vh - 215px)">
+          <div class="list-group list-group-flush w-100">
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../assets/images/user/avatar-2.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">3:00 AM</span>
+                  <p class="text-body mb-1">It's <b>Cristina danny's</b> birthday today.</p>
+                  <span class="text-muted">2 min ago</span>
+                </div>
+              </div>
+            </a>
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../assets/images/user/avatar-1.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">6:00 PM</span>
+                  <p class="text-body mb-1"><b>Aida Burg</b> commented your post.</p>
+                  <span class="text-muted">5 August</span>
+                </div>
+              </div>
+            </a>
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../assets/images/user/avatar-3.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">2:45 PM</span>
+                  <p class="text-body mb-1"><b>There was a failure to your setup.</b></p>
+                  <span class="text-muted">7 hours ago</span>
+                </div>
+              </div>
+            </a>
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../assets/images/user/avatar-4.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">9:10 PM</span>
+                  <p class="text-body mb-1"><b>Cristina Danny </b> invited to join <b> Meeting.</b></p>
+                  <span class="text-muted">Daily scrum meeting time</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <div class="text-center py-2">
+          <a href="#!" class="link-primary">View all</a>
+        </div>
+      </div>
+    </li>
+    <li class="dropdown pc-h-item header-user-profile">
+      <a
+        class="pc-head-link dropdown-toggle arrow-none me-0"
+        data-bs-toggle="dropdown"
+        href="#"
+        role="button"
+        aria-haspopup="false"
+        data-bs-auto-close="outside"
+        aria-expanded="false"
+      >
+        <img src="../assets/images/user/avatar-2.jpg" alt="user-image" class="user-avtar">
+        <span>Stebin Ben</span>
+      </a>
+      <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
+        <div class="dropdown-header">
+          <div class="d-flex mb-1">
+            <div class="flex-shrink-0">
+              <img src="../assets/images/user/avatar-2.jpg" alt="user-image" class="user-avtar wid-35">
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <h6 class="mb-1">Stebin Ben</h6>
+              <span>UI/UX Designer</span>
+            </div>
+            <a href="#!" class="pc-head-link bg-transparent"><i class="ti ti-power text-danger"></i></a>
+          </div>
+        </div>
+        <ul class="nav drp-tabs nav-fill nav-tabs" id="mydrpTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="drp-t1"
+              data-bs-toggle="tab"
+              data-bs-target="#drp-tab-1"
+              type="button"
+              role="tab"
+              aria-controls="drp-tab-1"
+              aria-selected="true"
+              ><i class="ti ti-user"></i> Profile</button
+            >
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="drp-t2"
+              data-bs-toggle="tab"
+              data-bs-target="#drp-tab-2"
+              type="button"
+              role="tab"
+              aria-controls="drp-tab-2"
+              aria-selected="false"
+              ><i class="ti ti-settings"></i> Setting</button
+            >
+          </li>
+        </ul>
+        <div class="tab-content" id="mysrpTabContent">
+          <div class="tab-pane fade show active" id="drp-tab-1" role="tabpanel" aria-labelledby="drp-t1" tabindex="0">
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-edit-circle"></i>
+              <span>Edit Profile</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-user"></i>
+              <span>View Profile</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-clipboard-list"></i>
+              <span>Social Profile</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-wallet"></i>
+              <span>Billing</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-power"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+          <div class="tab-pane fade" id="drp-tab-2" role="tabpanel" aria-labelledby="drp-t2" tabindex="0">
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-help"></i>
+              <span>Support</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-user"></i>
+              <span>Account Settings</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-lock"></i>
+              <span>Privacy Center</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-messages"></i>
+              <span>Feedback</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-list"></i>
+              <span>History</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+ </div>
+</header>
+<!-- [ Header ] end -->
+
+
+
+  <!-- [ Main Content ] start -->
+  <div class="pc-container">
+    <div class="pc-content">
+     <div class="toggle-button-section">
+      <div class="toggle-button border block">
+        <a href="" class="active">Analytics</a>
+        <a href="order-status.html">Order Status</a>
+      </div>
+    </div>
+      <!-- [ breadcrumb ] end -->
+      <!-- [ Main Content ] start -->
+      <div class="row">
+        <!-- [ sample-page ] start -->
+        <div class="col-md-6 col-xl-2">
+          <div class="card text-center dashboard-card">
+            <div class="icon bg-primary text-white">
+              <i class="ti ti-shopping-cart"></i>
+            </div>
+            <h6 class="text-muted text-nowrap">New Orders</h6>
+            <h4 class="fw-bold">5,240</h4>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-xl-2">
+          <div class="card text-center dashboard-card">
+            <div class="icon bg-info text-white">
+              <i class="ti ti-truck"></i>
+            </div>
+            <h6 class="text-muted text-nowrap">Courier Assigned</h6>
+            <h4 class="fw-bold">4,320</h4>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-xl-2">
+          <div class="card text-center dashboard-card">
+            <div class="icon bg-warning text-white">
+              <i class="ti ti-calendar"></i>
+            </div>
+            <h6 class="text-muted text-nowrap">Scheduled</h6>
+            <h4 class="fw-bold">2,180</h4>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-xl-2">
+          <div class="card text-center dashboard-card">
+            <div class="icon bg-success text-white">
+              <i class="ti ti-list"></i>
+            </div>
+            <h6 class="text-muted text-nowrap">All Orders</h6>
+            <h4 class="fw-bold">12,540</h4>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-xl-2">
+          <div class="card text-center dashboard-card">
+            <div class="icon bg-danger text-white">
+              <i class="ti ti-refresh"></i>
+            </div>
+            <h6 class="text-muted text-nowrap">Customer Returns</h6>
+            <h4 class="fw-bold">620</h4>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-xl-2">
+          <div class="card text-center dashboard-card">
+            <div class="icon bg-dark text-white">
+              <i class="ti ti-package"></i>
+            </div>
+            <h6 class="text-muted text-nowrap">RTO</h6>
+            <h4 class="fw-bold">480</h4>
+          </div>
+        </div>
+        
+
+        <div class="col-md-12 col-xl-6">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h5 class="mb-0">Wallet Transaction</h5>
+            <ul class="nav nav-pills justify-content-end mb-0" id="chart-tab-tab" role="tablist"></ul>
+          </div>
+          <div class="card tbl-card">
+            <div class="card-body">
+              <div class="table-responsive">
+                <div class="no-data">No Data Found</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <!-- Shipment -->
+        <div class="col-md-12 col-xl-6">
+          <h5 class="mb-3">Shipment</h5>
+          <div class="card tbl-card">
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-hover table-borderless mb-0">
+                  <thead>
+                    <tr>
+                      <th>TRACKING NO.</th>
+                      <th>PRODUCT NAME</th>
+                      <th>TOTAL ORDER</th>
+                      <th>STATUS</th>
+                      <th class="text-end">TOTAL AMOUNT</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><a href="#" class="text-muted">TRK20007</a></td>
+                      <td>Smartphone</td>
+                      <td>50</td>
+                      <td><span class="d-flex align-items-center gap-2"><i class="fas fa-circle text-success"></i> Approved</span></td>
+                      <td class="text-end">$25,000</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">TRK20008</a></td>
+                      <td>Headphones</td>
+                      <td>40</td>
+                      <td><span class="d-flex align-items-center gap-2"><i class="fas fa-circle text-warning"></i> Pending</span></td>
+                      <td class="text-end">$6,000</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">TRK20009</a></td>
+                      <td>Smartwatch</td>
+                      <td>20</td>
+                      <td><span class="d-flex align-items-center gap-2"><i class="fas fa-circle text-danger"></i> Rejected</span></td>
+                      <td class="text-end">$3,200</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">TRK20010</a></td>
+                      <td>Tablet</td>
+                      <td>30</td>
+                      <td><span class="d-flex align-items-center gap-2"><i class="fas fa-circle text-success"></i> Approved</span></td>
+                      <td class="text-end">$18,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- Shipment Status Section -->
+              <div class="shipment-status">
+                <span class="badge badge-delivered">Delivered</span>
+                <span class="badge badge-rto">RTO</span>
+                <span class="badge badge-ndr">NDR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="col-md-12 col-xl-12">
+          <h5 class="mb-3">Recent Orders</h5>
+          <div class="card tbl-card">
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-hover table-borderless mb-0">
+                  <thead>
+                    <tr>
+                      <th>TRACKING NO.</th>
+                      <th>PRODUCT NAME</th>
+                      <th>TOTAL ORDER</th>
+                      <th>STATUS</th>
+                      <th class="text-end">TOTAL AMOUNT</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><a href="#" class="text-muted">84564564</a></td>
+                      <td>Camera Lens</td>
+                      <td>40</td>
+                      <td><span class="d-flex align-items-center gap-2"><i
+                            class="fas fa-circle text-danger f-10 m-r-5"></i>Rejected</span>
+                      </td>
+                      <td class="text-end">$40,570</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">84564564</a></td>
+                      <td>Laptop</td>
+                      <td>300</td>
+                      <td><span class="d-flex align-items-center gap-2"><i
+                            class="fas fa-circle text-warning f-10 m-r-5"></i>Pending</span>
+                      </td>
+                      <td class="text-end">$180,139</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">84564564</a></td>
+                      <td>Mobile</td>
+                      <td>355</td>
+                      <td><span class="d-flex align-items-center gap-2"><i
+                            class="fas fa-circle text-success f-10 m-r-5"></i>Approved</span></td>
+                      <td class="text-end">$180,139</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">84564564</a></td>
+                      <td>Camera Lens</td>
+                      <td>40</td>
+                      <td><span class="d-flex align-items-center gap-2"><i
+                            class="fas fa-circle text-danger f-10 m-r-5"></i>Rejected</span>
+                      </td>
+                      <td class="text-end">$40,570</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">84564564</a></td>
+                      <td>Laptop</td>
+                      <td>300</td>
+                      <td><span class="d-flex align-items-center gap-2"><i
+                            class="fas fa-circle text-warning f-10 m-r-5"></i>Pending</span>
+                      </td>
+                      <td class="text-end">$180,139</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">84564564</a></td>
+                      <td>Mobile</td>
+                      <td>355</td>
+                      <td><span class="d-flex align-items-center gap-2"><i
+                            class="fas fa-circle text-success f-10 m-r-5"></i>Approved</span></td>
+                      <td class="text-end">$180,139</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">84564564</a></td>
+                      <td>Camera Lens</td>
+                      <td>40</td>
+                      <td><span class="d-flex align-items-center gap-2"><i
+                            class="fas fa-circle text-danger f-10 m-r-5"></i>Rejected</span>
+                      </td>
+                      <td class="text-end">$40,570</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">84564564</a></td>
+                      <td>Laptop</td>
+                      <td>300</td>
+                      <td><span class="d-flex align-items-center gap-2"><i
+                            class="fas fa-circle text-warning f-10 m-r-5"></i>Pending</span>
+                      </td>
+                      <td class="text-end">$180,139</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">84564564</a></td>
+                      <td>Mobile</td>
+                      <td>355</td>
+                      <td><span class="d-flex align-items-center gap-2"><i
+                            class="fas fa-circle text-success f-10 m-r-5"></i>Approved</span></td>
+                      <td class="text-end">$180,139</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#" class="text-muted">84564564</a></td>
+                      <td>Mobile</td>
+                      <td>355</td>
+                      <td><span class="d-flex align-items-center gap-2"><i
+                            class="fas fa-circle text-success f-10 m-r-5"></i>Approved</span></td>
+                      <td class="text-end">$180,139</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+
+      </div>
+    </div>
+  </div>
+  <!-- [ Main Content ] end -->
+  <footer class="pc-footer">
+    <div class="footer-wrapper container-fluid">
+      <div class="row">
+        <div class="col-sm my-1">
+          <p class="m-0"
+            >Shipxpeed &#9829; crafted by Team <a href="https://themeforest.net/user/codedthemes" target="_blank"></a> Distributed by <a href="https://themewagon.com/"></a></p
+          >
+        </div>
+    
+      </div>
+    </div>
+  </footer>
+
+  <!-- [Page Specific JS] start -->
+  <script src="../dashboard-asset/js/plugins/apexcharts.min.js"></script>
+  <script src="../dashboard-asset/js/pages/dashboard-default.js"></script>
+  <!-- [Page Specific JS] end -->
+  <!-- Required Js -->
+  <script src="../dashboard-asset/js/plugins/popper.min.js"></script>
+  <script src="../dashboard-asset/js/plugins/simplebar.min.js"></script>
+  <script src="../dashboard-asset/js/plugins/bootstrap.min.js"></script>
+  <script src="../dashboard-asset/js/fonts/custom-font.js"></script>
+  <script src="../dashboard-asset/js/pcoded.js"></script>
+  <script src="../dashboard-asset/js/plugins/feather.min.js"></script>
+
+  
+  
+  
+  
+  <script>layout_change('light');
+    $('input[name="dates"]').daterangepicker();
+  </script>
+  
+  
+  
+  
+  <script>change_box_container('false');</script>
+  
+  
+  
+  <script>layout_rtl_change('false');</script>
+  
+  
+  <script>preset_change("preset-1");</script>
+  
+  
+  <script>font_change("Public-Sans");</script>
+  
+    
+
+</body>
+<!-- [Body] end -->
+
+
+<!-- Mirrored from themewagon.github.io/Mantis-Bootstrap/dashboard/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 12 Mar 2025 08:14:12 GMT -->
+</html>
