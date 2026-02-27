@@ -216,3 +216,109 @@
   document.addEventListener('scroll', navmenuScrollspy);
 
 })();
+
+
+
+
+
+
+
+
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Pause animation on hover
+  const sliderTrack = document.querySelector('.logo-slider-track');
+  
+  sliderTrack.addEventListener('mouseenter', function() {
+    this.style.animationPlayState = 'paused';
+  });
+  
+  sliderTrack.addEventListener('mouseleave', function() {
+    this.style.animationPlayState = 'running';
+  });
+  
+  // Touch events for mobile
+  let touchStartX = 0;
+  let touchEndX = 0;
+  
+  sliderTrack.addEventListener('touchstart', function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+    this.style.animationPlayState = 'paused';
+  }, {passive: true});
+  
+  sliderTrack.addEventListener('touchend', function(e) {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+    this.style.animationPlayState = 'running';
+  }, {passive: true});
+  
+  function handleSwipe() {
+    // Optional: Add swipe handling if needed
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Simple animation trigger on scroll
+  function animateOnScroll() {
+    const elements = document.querySelectorAll('[data-aos]');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('aos-animate');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+    
+    elements.forEach(el => {
+      observer.observe(el);
+    });
+  }
+  
+  animateOnScroll();
+  
+  // Add hover class for touch devices
+  const supportCards = document.querySelectorAll('.support-card');
+  
+  supportCards.forEach(card => {
+    card.addEventListener('touchstart', function() {
+      this.classList.add('hover-state');
+    }, {passive: true});
+  });
+});
+
+
+
+window.addEventListener('load', function () {
+  const preloader = document.getElementById('preloader');
+  preloader.style.opacity = '0';
+  setTimeout(() => {
+    preloader.style.display = 'none';
+  }, 500); // Wait for the fade-out animation
+});
+
+const swiper = new Swiper(".clientSwiper", {
+  slidesPerView: 3,
+  spaceBetween: 20,
+  loop: true,
+  autoplay: {
+    delay: 2000,
+    disableOnInteraction: false,
+  },
+  breakpoints: {
+    768: {
+      slidesPerView: 3,
+    },
+    576: {
+      slidesPerView: 2,
+    },
+    0: {
+      slidesPerView: 1,
+    },
+  },
+});
+

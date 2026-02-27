@@ -7,18 +7,25 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Shipxpeed</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
-
+  <title>Shipxpeed - Fast & Reliable Shipping</title>
+  <meta name="title" content="Shipxpeed - Fast & Reliable Shipping">
+  <meta name="description" content="Experience seamless logistics and parcel forwarding with Shipxpeed. Join today!">
+  
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://html.shipxpeed.com/">
+  <meta property="og:title" content="Shipxpeed - Fast & Reliable Shipping">
+  <meta property="og:description" content="Experience seamless logistics and parcel forwarding with Shipxpeed. Join today!">
+  <meta property="og:image" content="https://html.shipxpeed.com/assets/img/whatsappbg.jpeg">
   <!-- Favicons -->
   <link href="assets/img/minilogo.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="assets/img/minilogo.png" rel="apple-touch-icon">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/" rel="preconnect">
   <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&amp;family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -26,71 +33,379 @@
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-  <style>
-    /* Centered Section */
-    .formsection {
-        position: relative;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-    }
-
-    /* Image with Actual Size */
-    .formsection img {
-        max-width: 100%;
-height: 100%;        width: auto;
-        height: auto;
-        display: block;
-    }
-</style>
+  
 </head>
+<style>
+.hero-slider {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-slider::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./assets/img/1.png') center/cover no-repeat fixed;
+  filter: blur(8px);
+  z-index: 0;
+}
+
+.hero-slider::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.hero-slider > * {
+  position: relative;
+  z-index: 2;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.container-homepage {
+  padding: 40px 20px;
+}
+
+.text-section h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.text-section p {
+  font-size: 1.1rem;
+  color: #333;
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+.btn-custom {
+  background-color: #2C3E50;
+  color: #fff;
+  padding: 20px 30px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* .btn-custom:hover {
+  background-color: #222;
+  transform: translateY(-3px);
+} */
+
+.image-section img {
+  max-height: 500px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  background-color:rgba(0, 0, 0, 0.397);
+
+}
+
+.slider-controls {
+  position: absolute;
+  bottom: 5%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.slider-prev,
+.slider-next {
+  width: 50px;
+  height: 50px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.slider-prev:hover,
+.slider-next:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.1);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dot.active {
+  background: #000;
+  transform: scale(1.2);
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+}
+
+
+.feature-card i {
+  font-size: 2rem;
+  color: #000;
+  margin-bottom: 15px;
+}
+
+.feature-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container-homepage {
+    padding: 20px 15px;
+  }
+
+  .text-section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+  }
+
+  .text-section p {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+
+  .btn-custom {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+
+  .image-section img {
+    max-height: 250px;
+    margin-top: 20px;
+  }
+
+
+  .slider-controls {
+    bottom: 3%;
+  }
+}
+
+ 
+/* CSS */
+.section-home2 {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(to bottom, #f9f9f9, #f1f1f1);
+  animation: fadeIn 1s ease-in-out;
+  overflow: hidden;
+}
+
+.section-home2 h1 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 15px;
+  z-index: 50;
+
+}
+
+.section-home2 .subtext {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 600px;
+  margin-bottom: 40px;
+  z-index: 50;
+
+}
+
+.image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 60%;
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  z-index: 50;
+}
+
+/* Decorative Rings */
+.ring {
+  position: absolute;
+  border: 100px solid rgba(0, 0, 0, 0.05);
+  border-radius: 50%;
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ring1 {
+  width: 500px;
+  height: 500px;
+  top: 10%;
+  right: -350px;
+}
+
+.ring2 {
+  width: 300px;
+  height: 300px;
+  bottom: 15%;
+  left: -150px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .section-home2 h1 {
+    font-size: 2rem;
+  }
+
+  .section-home2 .subtext {
+    font-size: 1rem;
+  }
+
+  .image-wrapper {
+    max-width: 90%;
+  }
+}
+
+ </style>
 
 <body class="index-page">
    <!-- Bootstrap Modal -->
    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content p-4">
-
-        <!-- Modal Header with Close Icon -->
-        <div class="modal-header">
-          <h3 class="modal-title" id="exampleModalLabel">Get Our Discounted Prices!</h3>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+      <div class="modal-content border-0 overflow-hidden">
+        <div class="row g-0">
+          
+          <!-- Left Side - Image (3/4 height) + Content (1/4) -->
+          <div class="col-lg-6 d-none d-lg-flex flex-column" style="background-color: #555B61;">
+            <!-- Content Section (50%) -->
+            <div class="h-50 p-4 text-white d-flex flex-column justify-content-center">
+                <h3 class="h4 fw-bold mb-3">Fast & Reliable Global Shipping</h3>
+                <div class="d-flex align-items-center mb-2">
+                    <span class="badge bg-primary me-2">WORLDWIDE</span>
+                    <small class="text-white-50">Delivering to 230+ countries</small>
+                </div>
+                <div class="d-flex align-items-center mb-2">
+                    <i class="fas fa-truck text-success me-2"></i>
+                    <small>Express delivery options available</small>
+                </div>
+                <div class="d-flex align-items-center mb-2">
+                    <i class="fas fa-shield-alt text-warning me-2"></i>
+                    <small>Secure & insured shipments</small>
+                </div>
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    <small>Seamless customs clearance</small>
+                </div>
+            </div>
+        
+            <!-- Image Section (50%) -->
+            <div class="h-50 d-flex align-items-center p-4">
+                <img src="./assets/img/modalimage2.png" alt="Global Shipping" class="img-fluid rounded w-100 object-fit-cover">
+            </div>
         </div>
+        
+          
+          <!-- Right Side - Compact Form -->
+          <div class="col-lg-6">
+            <div class="p-4 p-md-5 h-100 d-flex flex-column">
+              <!-- Modal Header -->
+              <div class="modal-header border-0 px-0 pt-0">
+                <h3 class="modal-title fw-bold fs-3 text-dark mb-1">Claim Your Discount</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <p class="text-muted mb-4">Complete this form to unlock special pricing</p>
 
-        <!-- Modal Body with Form -->
-        <div class="modal-body">
-          <form>
-            <label for="name">Name</label>
-            <input type="text" id="name" placeholder="Enter Name" class="form-control mb-3"> 
-
-            <label for="email">Email</label>
-            <input type="email" id="email" placeholder="Enter Email" class="form-control mb-3">
-
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" placeholder="Enter Phone" class="form-control mb-3">
-
-            <label for="requirements">You Are Here For</label>
-            <select id="requirements" class="form-control mb-3">
-              <option>Choose Your Requirements</option>
-            </select>
-          </form>
+              <div class="modal-body">
+                <form>
+                  <label for="name">Name</label>
+                  <input type="text" id="name" placeholder="Enter Name" class="form-control mb-3"> 
+      
+                  <label for="email">Email</label>
+                  <input type="email" id="email" placeholder="Enter Email" class="form-control mb-3">
+      
+                  <label for="phone">Phone</label>
+                  <input type="tel" id="phone" placeholder="Enter Phone" class="form-control mb-3">
+      
+                  <label for="requirements">You Are Here For</label>
+                  <select id="requirements" class="form-control mb-3">
+                    <option selected disabled>Choose Your Requirements</option>
+                    <option value="ship">Ship Orders</option>
+                    <option value="tracking">Tracking</option>
+                  </select>
+                  
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-dark">Submit</button>
+              </div>
+            </div>
+          </div>
+          
         </div>
-
-        <!-- Modal Footer with Buttons -->
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Submit</button>
-        </div>
-
       </div>
     </div>
   </div>
-  <header id="header" class="header d-flex align-items-center sticky-top">
+  <header id="header"  class="header d-flex align-items-center sticky-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
   
       <a href="index.html" class="logo d-flex align-items-center me-auto">
@@ -103,40 +418,175 @@ height: 100%;        width: auto;
         <ul>
           <li class="dropdown"><a href="#"><span>Features</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="#">NDR Follow-Ups</a></li>
+              <li><a href="/ndr-follow-ups.html">NDR Follow-Ups</a></li>
+              <li><a href="/ltl-shipments.html">B2B LTL Shipments</a></li>
+              <li><a href="/hyperlocal.html">Hyperlocal</a></li>
+
             </ul>
           </li>
           <li class="dropdown"><a href="#"><span>Company</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
               <li><a href="/about.html">About Us</a></li>
-              <li><a href="#">Contact Us</a></li>
-              <li><a href="#">Life@Shipxpeed</a></li>
+              <li><a href="/contact.html">Contact Us</a></li>
+              <li><a href="/life-at-shipxpeed.html">Life@Shipxpeed</a></li>
             </ul>
           </li>
-          <li><a href="#contact">B2B LTL Shipments</a></li>
+          <li><a href="/rate-calculator.html">Rate Calculator</a></li>
   
           <!-- Buttons for mobile menu -->
-          <li class="d-block d-xl-none"><a href="/pricing.html">Pricing</a></li>
+          <li class="d-block  d-xl-none"><a href="/pricing.html">Pricing</a></li>
           <li class="d-block d-xl-none"><a href="/login.html">Login/Register</a></li>
-          <li class="d-block d-xl-none"><a href="#about">Track</a></li>
-          <li class="d-block d-xl-none"><a href="#about">Enquire Now</a></li>
+          <li class="d-block d-xl-none"><a href="track-order.html">Track</a></li>
+          <li class="d-block d-xl-none"><a href="#about" data-bs-toggle="modal" data-bs-target="#exampleModal">Enquire Now</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
   
       <!-- Buttons for desktop only -->
-      <a class="btn-getstarted d-none d-xl-block" href="/pricing.html">Pricing</a>
-      <a class="btn-getstarted d-none d-xl-block" href="/login.html">Login/Register</a>
-      <a class="btn-getstarted d-none d-xl-block" href="#about">Track</a>
-      <a class="btn-getstarted d-none d-xl-block" href="#about">Enquire Now</a>
-  
+      <a class="btn-getstarted d-none cta-btn d-xl-block" href="/pricing.html">Pricing</a>
+      <a class="btn-getstarted d-none d-xl-block" href="track-order.html">Track</a>
+      <a href="#" class="btn-getstarted d-none d-xl-block" data-bs-toggle="modal" data-bs-target="#exampleModal">Enquire Now</a>
+
+    <a class="btn-getstarted d-none d-xl-block" href="/login.html">
+Get Started<i class="fas fa-arrow-right ms-2"></i>
+</a>
     </div>
   </header>
+
+  <div class="hero-slider">
+    <div class="slider-container">
   
-  <div class="formsection">
-    <img src="./assets/img/homepage13.png" alt="Shipping Background">
+      <!-- Slide 1 -->
+    <!-- Slide 1 -->
+<div class="slide active" data-slide="1">
+  <div class="container container-homepage py-1">
+    <div class="row align-items-center">
+      <div class="col-lg-5 col-md-12 text-center text-lg-start px-4 mb-5 mb-lg-0">
+        <h1 class="fw-bold fs-1 mb-4">Global Shipping, Seamless Delivery</h1>
+        <p class="mb-4">
+          7000+ Sellers | 50L+ Orders | 230+ countries
+          <br><br>
+          International Shipping for eCommerce sellers, D2C brands, B2B shipments, and more.
+        </p>
+        <a href="login.html" class=" btn-start btn-lg px-4">Start Shipping from ₹24/0.5kg</a>
+      </div>
+      <div class="col-lg-7 col-md-12  d-flex justify-content-center image-section align-items-center">
+        <img src="./assets/img/newslider1.png" alt="Global Shipping" class="img-fluid slide-img" loading="lazy">
+      </div>
+    </div>
+  </div>
 </div>
 
+  
+      <!-- Slide 2 -->
+     <!-- Slide 2 -->
+<div class="slide" data-slide="2">
+  <div class="container container-homepage py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-5 col-md-12 text-center text-lg-start px-4 mb-5 mb-lg-0">
+        <h2 class="fw-semibold mb-4">Effortless Global Shipping with Our Smart Dashboard</h2>
+        <p class="mb-4">Manage shipments, track orders, and optimize deliveries with real-time insights from our powerful logistics dashboard.</p>
+        <div class="mt-3">
+          <div class="d-flex align-items-center justify-content-start mb-3">
+            <i class="fas fa-check-circle me-3 text-primary"></i><span>Real-time shipment tracking</span>
+          </div>
+          <div class="d-flex align-items-center justify-content-start mb-3">
+            <i class="fas fa-check-circle me-3 text-primary"></i><span>Automated customs documentation</span>
+          </div>
+          <div class="d-flex align-items-center justify-content-start">
+            <i class="fas fa-check-circle me-3 text-primary"></i><span>Multi-carrier rate comparison</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 col-md-12 d-flex justify-content-center image-section align-items-center">
+        <img src="./assets/img/newmockupmobile.png" alt="Dashboard Preview" class="img-fluid slide-img" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
+
+      <!-- Slide 3 -->
+     <!-- Slide 3 -->
+     <div class="slide" data-slide="3">
+      <div class="container container-homepage py-5">
+        
+        <!-- Title and Description (Always Visible) -->
+        <div class="text-center mb-4">
+          <h2 class="fw-bold mb-2 fs-3 fs-md-2">Powerful Shipping Solutions for Your Business</h2>
+          <p class="mx-auto fs-6" style="max-width: 700px;">
+            Discover why thousands of businesses trust us for their shipping needs with our comprehensive features and services.
+          </p>
+        </div>
+      
+        <!-- Cards for Desktop and Tablets -->
+        <div class="row g-3 d-none d-md-flex justify-content-center">
+          <!-- Card 1 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="feature-card text-center px-3 py-4 shadow-sm h-100 bg-white rounded">
+              <i class="fas fa-rocket text-primary mb-2 fs-4 fs-md-3"></i>
+              <h5 class="fw-semibold fs-6 mb-2">Lightning Fast Delivery</h5>
+              <p class="fs-6 mb-0">90% of packages delivered within 3–5 business days internationally, with real-time tracking.</p>
+            </div>
+          </div>
+    
+          <!-- Card 2 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="feature-card text-center px-3 py-4 shadow-sm h-100 bg-white rounded">
+              <i class="fas fa-globe text-primary mb-2 fs-4 fs-md-3"></i>
+              <h5 class="fw-semibold fs-6 mb-2">Global Coverage</h5>
+              <p class="fs-6 mb-0">Ship to 230+ countries at competitive rates, no matter where your customers are.</p>
+            </div>
+          </div>
+    
+          <!-- Card 3 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="feature-card text-center px-3 py-4 shadow-sm h-100 bg-white rounded">
+              <i class="fas fa-lock text-primary mb-2 fs-4 fs-md-3"></i>
+              <h5 class="fw-semibold fs-6 mb-2">Secure Shipping</h5>
+              <p class="fs-6 mb-0">End-to-end security with insurance options for high-value or fragile items.</p>
+            </div>
+          </div>
+        </div>
+    
+        <!-- Image for Mobile Only -->
+        <div class="row d-flex d-md-none justify-content-center mt-4">
+          <div class="col-12 image-section">
+            <!-- Make the image occupy the full width on mobile screens -->
+            <img src="./assets/img/slider3image.png" alt="Shipping Benefits" class="img-fluid rounded shadow-sm w-100" />
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+
+      
+  
+    </div>
+  
+    <!-- Slider Controls -->
+    <div class="slider-controls d-flex justify-content-center align-items-center mt-5">
+      <button class="slider-prev"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-dots mx-3">
+        <span class="dot active" data-slide="1"></span>
+        <span class="dot" data-slide="2"></span>
+        <span class="dot" data-slide="3"></span>
+      </div>
+      <button class="slider-next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+  
+
+<!-- HTML -->
+<section class="section-home2">
+  <div class="ring ring1"></div>
+  <div class="ring ring2"></div>
+  <h1>Fast & Secure Shipping Services</h1>
+  <p class="subtext">Delivering your packages with speed, care, and reliability across the globe.</p>
+  <div class="image-wrapper">
+    <img src="./assets/img/SLIDER5.png" alt="Logistics Illustration">
+  </div>
+</section>
 
 
   <main class="main">
@@ -158,34 +608,34 @@ height: 100%;        width: auto;
         <div class="row gy-4 mt-5">
           <div class="col-md-6 col-lg-3" data-aos="zoom-out" data-aos-delay="100">
             <div class="icon-box">
-              <div class="icon"><i class="bi bi-truck"></i></div> <!-- Shipping Truck Icon -->
-              <h4 class="title"><a href="#">Wide Range Of Carrier Options:</a></h4>
-              <p class="description">Shipxpeed provides access to various carriers, including Xpressbees, Delhivery, and DTDC, enabling you to choose suitable shipping services for your business.</p>
+              <div class="icon"><i class="bi bi-currency-rupee"></i></div> <!-- Shipping Truck Icon -->
+              <h4 class="title"><a href="#">Starting Rate of Just ₹24:</a></h4>
+              <p class="description">An incredibly competitive starting rate of only ₹24, ideal for affordable shipping.</p>
             </div>
           </div>
           <!--End Icon Box -->
         
           <div class="col-md-6 col-lg-3" data-aos="zoom-out" data-aos-delay="200">
             <div class="icon-box">
-              <div class="icon"><i class="bi bi-headset"></i></div> <!-- Customer Support Icon -->
-              <h4 class="title"><a href="#">Reliable Customer Support:</a></h4>
-              <p class="description">At Shipxpeed, our support team is available to help with your shipping-related queries and provide timely assistance.</p>
+              <div class="icon"><i class="bi bi-geo-alt "></i></div> <!-- Customer Support Icon -->
+              <h4 class="title"><a href="#">29,000+ Pincodes Covered:</a></h4>
+              <p class="description">ShipXpeed reaches the remotest corners with over 29,000 pincodes across India.</p>
             </div>
           </div><!--End Icon Box -->
         
           <div class="col-md-6 col-lg-3" data-aos="zoom-out" data-aos-delay="300">
             <div class="icon-box">
-              <div class="icon"><i class="bi bi-cash-stack"></i></div> <!-- Cost Savings Icon -->
-              <h4 class="title"><a href="#">Cost-Effective Solutions:</a></h4>
-              <p class="description">Shipxpeed provides access to competitive shipping rates and multiple carrier choices, allowing you to optimize your shipping expenses.</p>
+              <div class="icon"><i class="bi bi-lightning-charge"></i></div> <!-- Cost Savings Icon -->
+              <h4 class="title"><a href="#">SDD & NDD Delivery Options:</a></h4>
+              <p class="description">Choose Same Day or Next Day Delivery for quick and reliable service.</p>
             </div>
           </div><!--End Icon Box -->
         
           <div class="col-md-6 col-lg-3" data-aos="zoom-out" data-aos-delay="400">
             <div class="icon-box">
-              <div class="icon"><i class="bi bi-cart-check"></i></div> <!-- eCommerce Icon -->
-              <h4 class="title"><a href="#">eCommerce Shipping Made Simple</a></h4>
-              <p class="description">Shipxpeed offers features to help you manage orders, track shipments, and coordinate deliveries efficiently.</p>
+              <div class="icon"><i class="bi bi-globe "></i></div> <!-- eCommerce Icon -->
+              <h4 class="title"><a href="#">International Shipping</a></h4>
+              <p class="description">Ship worldwide to 230+ countries, expanding your global reach effortlessly.</p>
             </div>
           </div><!--End Icon Box -->
         </div>
@@ -194,92 +644,419 @@ height: 100%;        width: auto;
 
     </section><!-- /Hero Section -->
 
-    <!-- Services Section -->
-    <section id="services" class="services section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>How To Ship With <span class="text-shipxpeed"> SHIPXPEED? </span></h2>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <!-- Step 1 -->
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-item item-cyan position-relative">
-              <div class="icon">
-                <img src="https://storage.googleapis.com/a1aa/image/ybpZnjIdkyG8eMjQjZBx3uF5taAFhJwiEzAZp97yUMQ.jpg" alt="Sync Shipments" class="w-100 h-100">
-              </div>
-              <a href="service-details.html" class="stretched-link">
-                <h3>Add/Sync Your Shipments:</h3>
-              </a>
-              <p>You can sync shipments from Shopify, WooCommerce, Magento, Amazon, etc. You can also manually add or import shipments via CSV.</p>
-            </div>
-          </div>
-        
-          <!-- Step 2 -->
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-item item-orange position-relative">
-              <div class="icon">
-                <img src="https://storage.googleapis.com/a1aa/image/QlzcWWWuD2JlX7P2SwFUlEYYllKnjNrgq0C0U4ei658.jpg" alt="Choose Courier Partner" class="w-100 h-100">
-              </div>
-              <a href="service-details.html" class="stretched-link">
-                <h3>Choose Your Courier Partner:</h3>
-              </a>
-              <p>Select from a range of courier partners like Xpressbees, Delhivery, and DTDC based on price, speed, and other factors.</p>
-            </div>
-          </div>
-        
-          <!-- Step 3 -->
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="service-item item-teal position-relative">
-              <div class="icon">
-                <img src="https://storage.googleapis.com/a1aa/image/CzDDYGjGwTgiWOUgw7ScIAY0-iu-TQgKpLFZHmW65Bk.jpg" alt="Create Shipping Label" class="w-100 h-100">
-              </div>
-              <a href="service-details.html" class="stretched-link">
-                <h3>Create Shipping Label:</h3>
-              </a>
-              <p>Generate shipping labels with recipient details, sender address, and tracking information directly from the dashboard.</p>
-            </div>
-          </div>
-        
-          <!-- Step 4 -->
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="service-item item-red position-relative">
-              <div class="icon">
-                <img src="https://storage.googleapis.com/a1aa/image/VQinN408BN4ryMj5_0zH4D_fUtp73dAHPSS9EIk3g7c.jpg" alt="Track Shipment" class="w-100 h-100">
-              </div>
-              <a href="service-details.html" class="stretched-link">
-                <h3>Track Your Shipment:</h3>
-              </a>
-              <p>Track shipments through our platform and receive updates via email or text about status and delivery progress.</p>
-            </div>
-          </div>
+    <section class="cod-remittance">
+      <div class="container-cod">
+        <div class="cod-grid">
+          <!-- Left Content -->
+          <div class="cod-content"  
+          data-aos="fade-right">
           
+            <h2>
+              <span class="highlight">Quick COD</span> – Get Your Payments Faster!
+            </h2>
+            <p class="cod-subtext">
+              Experience seamless Cash on Delivery remittance with Shipxpeed’s flexible payout options:
+            </p>
+    
+            <div class="remittance-cards">
+              <div class="remittance-box box1"   data-aos="fade-left" data-aos-delay="100">
+                <h4>D+7 Remittance – <span>Absolutely FREE!</span></h4>
+                <p>Get your COD payments directly to your bank account within 7 days at no extra cost.</p>
+              </div>
+              <div class="remittance-box box2"  data-aos="fade-left" data-aos-delay="200">
+                <h4>D+5 Remittance – <span>Just 0.99% Deduction</span></h4>
+                <p>Need your money a bit quicker? Receive it in 5 days with only a 0.99% deduction.</p>
+              </div>
+              <div class="remittance-box box3"  data-aos="fade-left" data-aos-delay="300">
+                <h4>D+2 Superfast Remittance – <span>Only 1.49% Deduction</span></h4>
+                <p>Want it super fast? Get paid in just 2 days with a minimal 1.49% deduction.</p>
+              </div>
+              <div class="remittance-box box4"  data-aos="fade-left" data-aos-delay="400">
+                <h4> Bank Payouts</h4>
+                <p>All payouts are made directly to your bank account – fast, secure, and hassle-free.</p>
+              </div>
+            </div>
+    
+    
+            <!-- Learn More Button -->
+          </div>
+    
+          <!-- Right Image -->
+          <div class="cod-image"   data-aos="fade-left" data-aos-delay="100">
+            <img src="./assets/img/cod1.png" alt="COD Illustration" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="clients" class="clients-section">
+      <div class="container pb-5">
+        <div class="section-header">
+          <h2>    More Than 10+ Courier Partners Available
+          </h2>
+          <p>    We collaborate with global leaders to deliver excellence
+          </p>
         </div>
         
-
+        
+        <div class="logo-slider-container">
+          <div class="logo-slider-track">
+            <!-- First set of logos -->
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/delhivery.png" alt="Company 1" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/bhartiya dak.svg" alt="Company 2" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/xpressbees.webp" alt="Company 3" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/dtdc.png" alt="Company 4" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/ekart.webp" alt="Company 5" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/blitz.jpeg" alt="Company 6" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/shadowfox.jpeg" alt="Company 7" class="client-logo">
+            </div> <div class="logo-slide">
+              <img src="assets/img/delivery partner/porter.jpeg" alt="Company 8" class="client-logo">
+            </div>
+            
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/delhivery.png" alt="Company 1" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/bhartiya dak.svg" alt="Company 2" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/xpressbees.webp" alt="Company 3" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/dtdc.png" alt="Company 4" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/ekart.webp" alt="Company 5" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/delhivery.png" alt="Company 1" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/bhartiya dak.svg" alt="Company 2" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/xpressbees.webp" alt="Company 3" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/dtdc.png" alt="Company 4" class="client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/delivery partner/ekart.webp" alt="Company 5" class="client-logo">
+            </div>
+           
+            
+            <!-- Duplicated set for seamless looping -->
+      
+          </div>
+        </div>
       </div>
-
-    </section><!-- /Services Section -->
- <!-- Call To Action Section -->
- <section id="call-to-action" class="call-to-action section accent-background">
+      <div class="container">
+        <div class="section-header">
+          <h2>Trusted by Leading Brands
+          </h2>
+          <p>More then 2100+ Brands Trusting us for there shipping Needs</p>
+        </div>
+        
+        
+        <div class="reverse-logo-slider-container">
+          <div class="reverse-logo-slider-track">
+            <!-- First set of logos -->
+            <div class="reverse-logo-slide">
+              <img src="assets/img/channel/channel1.PNG" alt="Company 1" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel2.PNG" alt="Company 2" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel3.WEBP" alt="Company 3" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel4.PNG" alt="Company 4" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel5.PNG" alt="Company 5" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel6.PNG" alt="Company 6" class="reverse-client-logo">
+            </div>  <div class="logo-slide">
+              <img src="assets/img/channel/channel7.JPG" alt="Company 7" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel12.WEBP" alt="Company 8" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel1.PNG" alt="Company 1" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel2.PNG" alt="Company 2" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel3.WEBP" alt="Company 3" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel4.PNG" alt="Company 4" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel5.PNG" alt="Company 5" class="reverse-client-logo">
+            </div>
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel6.PNG" alt="Company 6" class="reverse-client-logo">
+            </div>  <div class="logo-slide">
+              <img src="assets/img/channel/channel7.JPG" alt="Company 7" class="reverse-client-logo">
+            </div>  
+            <div class="logo-slide">
+              <img src="assets/img/channel/channel12.WEBP" alt="Company 8" class="reverse-client-logo">
+            </div>
+           
+            
+            <!-- Duplicated set for seamless looping -->
+      
+          </div>
+        </div>
+      </div>
+    </section>
+    
+<!-- <section id="ship-process" class="shipping-section   ">
+  <div class="container section-title text-center" data-aos="fade-up">
+    <h2>How To Ship With <span class="text-shipxpeed">SHIPXPEED</span></h2>
+    <p class="lead mt-3">Streamline your shipping process in just 4 simple steps</p>
+  </div>
 
   <div class="container">
-    <div class="row justify-content-center" data-aos="zoom-in" data-aos-delay="100">
-      <div class="col-xl-10">
-        <div class="text-center">
-          <h2>Comprehensive NDR Management: Receive automatic NDR updates to stay informed and manage your shipments efficiently.</h2>
-          <a class="cta-btn" href="#">Get Free Consultation</a>
+    <div class="row gy-4">
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="step-card">
+          <div class="step-content">
+            <div class="step-icon">
+              <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <h3>Add/Sync Your Shipments</h3>
+            <p>Seamlessly sync shipments from Shopify, WooCommerce, Magento, Amazon, or import via CSV for complete flexibility.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="step-card">
+          <div class="step-content">
+            <div class="step-icon">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <h3>Choose Courier Partner</h3>
+            <p>Select from top courier partners like Xpressbees, Delhivery, and DTDC with real-time price and service comparisons.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="step-card">
+          <div class="step-content">
+            <div class="step-icon">
+              <i class="fas fa-tag"></i>
+            </div>
+            <h3>Create Shipping Label</h3>
+            <p>Generate professional shipping labels with all necessary details in one click, ready for immediate dispatch.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="step-card">
+          <div class="step-content">
+            <div class="step-icon">
+              <i class="fas fa-map-marked-alt"></i>
+            </div>
+            <h3>Track Your Shipment</h3>
+            <p>Monitor shipments in real-time with automated email/SMS updates at every delivery milestone.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section> -->
+<section id="ship-process" class="shipping-process-section py-5 pb-5">
+  <div class="container section-title text-center" data-aos="fade-up">
+    <h2>How To Ship With <span class="text-shipxpeed">SHIPXPEED</span></h2>
+    <p class="lead mt-3">Streamline your shipping process in just 4 simple steps</p>
+  </div>
+
+  <div class="container">
+    <div class="row gy-4">
+      <!-- Card Template -->
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="shipping-process-card">
+          <img src="./assets/img/sync.png" alt="Pickup" class="shipping-process-img" />
+          <h3 class="shipping-process-heading">Add/Sync Shipments</h3>
+          <p class="shipping-process-description">
+            Seamlessly sync shipments from Shopify, WooCommerce, Amazon, or import via CSV.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="shipping-process-card">
+          <img src="./assets/img/courierpartner.png" alt="Choose Partner" class="shipping-process-img" />
+          <h3 class="shipping-process-heading">Choose Courier Partner</h3>
+          <p class="shipping-process-description">
+            Select from top couriers like Delhivery, Xpressbees, and DTDC with live price comparison.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="shipping-process-card">
+          <img src="./assets/img/labelling.png" alt="Label" class="shipping-process-img" />
+          <h3 class="shipping-process-heading">Create Shipping Label</h3>
+          <p class="shipping-process-description">
+            Instantly generate shipping labels ready for dispatch with complete details.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="shipping-process-card">
+          <img src="./assets/img/tracking.png" alt="Track" class="shipping-process-img" />
+          <h3 class="shipping-process-heading">Track Shipment</h3>
+          <p class="shipping-process-description">
+            Real-time tracking with auto email & SMS alerts at every stage.
+          </p>
         </div>
       </div>
     </div>
   </div>
+</section>
 
-</section><!-- /Call To Action Section -->
 
+
+
+<section id="clients" class="clients-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Integrate with Multiple Channels for Direct API Sync</h2>
+    </div>
+    
+    
+    <div class="logo-slider-container">
+      <div class="logo-slider-track">
+        <!-- First set of logos -->
+         <div class="logo-slide">
+          <img src="assets/img/channel/channel8.PNG" alt="Company 1" class="client-logo">
+        </div>  <div class="logo-slide">
+          <img src="assets/img/channel/channel9.PNG" alt="Company 2" class="client-logo">
+        </div>  <div class="logo-slide">
+          <img src="assets/img/channel/channel10.PNG" alt="Company 3" class="client-logo">
+        </div>  <div class="logo-slide">
+          <img src="assets/img/channel/channel11.JPG" alt="Company 4" class="client-logo">
+        </div>
+        <div class="logo-slide">
+          <img src="assets/img/channel/channel8.PNG" alt="Company 8" class="client-logo">
+        </div>  <div class="logo-slide">
+          <img src="assets/img/channel/channel9.PNG" alt="Company 9" class="client-logo">
+        </div>  <div class="logo-slide">
+          <img src="assets/img/channel/channel10.PNG" alt="Company 10" class="client-logo">
+        </div>  <div class="logo-slide">
+          <img src="assets/img/channel/channel11.JPG" alt="Company 11" class="client-logo">
+        </div>
+        <div class="logo-slide">
+          <img src="assets/img/channel/channel8.PNG" alt="Company 8" class="client-logo">
+        </div>  <div class="logo-slide">
+          <img src="assets/img/channel/channel9.PNG" alt="Company 9" class="client-logo">
+        </div>  <div class="logo-slide">
+          <img src="assets/img/channel/channel10.PNG" alt="Company 10" class="client-logo">
+        </div>  <div class="logo-slide">
+          <img src="assets/img/channel/channel11.JPG" alt="Company 11" class="client-logo">
+        </div>
+        
+       
+        
+        <!-- Duplicated set for seamless looping -->
+  
+      </div>
+    </div>
+  </div>
+</section>
+<section style="background-color: #F2F3F5" class="hyperlocal-delivery">
+  <div class="container-hyperlocal">
+    <div class="hyperlocal-grid">
+      
+      <!-- Left Image -->
+      <div class="hyperlocal-image"  data-aos="fade-right">
+        <img src="./assets/img/hyperlocal.png" alt="Hyperlocal Delivery" />
+      </div>
+
+      <!-- Right Content -->
+      <div class="hyperlocal-content"  data-aos="fade-left" data-aos-delay="100">
+        <h2>
+          <span class="highlight">Hyperlocal Delivery</span> – Fast, Reliable & Affordable!
+        </h2>
+        <p class="hyperlocal-subtext">
+          Now delivering in 20+ cities across India with lightning speed and unbeatable rates:
+        </p>
+
+        <div class="hyperlocal-features">
+          <div class="feature-card card1"  data-aos="fade-left" data-aos-delay="100">
+            <h4>Starting at just ₹50 per delivery</h4>
+            <p>Ship faster without burning your budget – perfect for local businesses and e-commerce sellers.</p>
+            <a href="hyperlocal.html" class="learn-more">
+              Learn More
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="#555B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="feature-card card2"  data-aos="fade-left" data-aos-delay="200">
+            <h4>20+ Cities Covered & Growing</h4>
+            <p>We’re expanding rapidly to ensure your products reach customers on time, every time.</p>
+            <a href="hyperlocal.html" class="learn-more">
+              Learn More
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="#555B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="feature-card card3" data-aos="fade-left" data-aos-delay="300">
+            <h4>Same-Day & Next-Day Delivery Options</h4>
+            <p>Delight your customers with quick turnarounds and real-time tracking.</p>
+            <a href="hyperlocal.html" class="learn-more">
+              Learn More
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="#555B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="feature-card card4"  data-aos="fade-left" data-aos-delay="400">
+            <h4>Ideal for Food, Pharma, Fashion & More</h4>
+            <p>Tailored for all industries – whether you're a boutique brand or a local store.</p>
+            <a href="hyperlocal.html" class="learn-more">
+              Learn More
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="#555B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
 
 
 <section id="services" class="services section light-background">
@@ -299,7 +1076,7 @@ height: 100%;        width: auto;
       <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
         <div class="service-item item-orange position-relative">
           <div class="icon">
-            <img src="https://storage.googleapis.com/a1aa/image/QlzcWWWuD2JlX7P2SwFUlEYYllKnjNrgq0C0U4ei658.jpg" alt="Choose Courier Partner" class="w-100 h-100">
+            <img src="./assets//img/setup.png" alt="Choose Courier Partner" class="w-100 h-100">
           </div>
           <a href="#" class="stretched-link">
             <h3>Effortless Setup
@@ -313,7 +1090,7 @@ height: 100%;        width: auto;
       <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
         <div class="service-item item-teal position-relative">
           <div class="icon">
-            <img src="https://storage.googleapis.com/a1aa/image/CzDDYGjGwTgiWOUgw7ScIAY0-iu-TQgKpLFZHmW65Bk.jpg" alt="Create Shipping Label" class="w-100 h-100">
+            <img src="./assets/img/affordable rates.png" alt="Create Shipping Label" class="w-100 h-100">
           </div>
           <a href="#" class="stretched-link">
             <h3>Affordable Rates
@@ -327,7 +1104,7 @@ height: 100%;        width: auto;
       <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
         <div class="service-item item-red position-relative">
           <div class="icon">
-            <img src="https://storage.googleapis.com/a1aa/image/VQinN408BN4ryMj5_0zH4D_fUtp73dAHPSS9EIk3g7c.jpg" alt="Track Shipment" class="w-100 h-100">
+            <img src="./assets/img/carrier network.png" alt="Track Shipment" class="w-100 h-100">
           </div>
           <a href="#" class="stretched-link">
             <h3>Carrier Network
@@ -343,7 +1120,7 @@ height: 100%;        width: auto;
       <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
         <div class="service-item item-orange position-relative">
           <div class="icon">
-            <img src="https://storage.googleapis.com/a1aa/image/QlzcWWWuD2JlX7P2SwFUlEYYllKnjNrgq0C0U4ei658.jpg" alt="Choose Courier Partner" class="w-100 h-100">
+            <img src="./assets/img/customer care.png" alt="Choose Courier Partner" class="w-100 ">
           </div>
           <a href="#" class="stretched-link">
             <h3>Reliable Customer Support
@@ -358,14 +1135,14 @@ height: 100%;        width: auto;
       <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
         <div class="service-item item-teal position-relative">
           <div class="icon">
-            <img src="https://storage.googleapis.com/a1aa/image/CzDDYGjGwTgiWOUgw7ScIAY0-iu-TQgKpLFZHmW65Bk.jpg" alt="Create Shipping Label" class="w-100 h-100">
+            <img src="./assets/img/penindia.png" alt="Create Shipping Label" class="w-100 h-100">
           </div>
           <a href="#" class="stretched-link">
             <h3>PAN India Coverage
 
             </h3>
           </a>
-          <p>Shipmozo connects you to over 29,000 pin codes across India, enabling deliveries to both urban and remote locations.</p>
+          <p>Shipxpeed connects you to over 29,000 pin codes across India, enabling deliveries to both urban and remote locations.</p>
         </div>
       </div>
     
@@ -373,7 +1150,7 @@ height: 100%;        width: auto;
       <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
         <div class="service-item item-red position-relative">
           <div class="icon">
-            <img src="https://storage.googleapis.com/a1aa/image/VQinN408BN4ryMj5_0zH4D_fUtp73dAHPSS9EIk3g7c.jpg" alt="Track Shipment" class="w-100 h-100">
+            <img src="./assets/img/returnmanagement.png" alt="Track Shipment" class="w-100 h-100">
           </div>
           <a href="#" class="stretched-link">
             <h3>Efficient Returns Management
@@ -389,15 +1166,22 @@ height: 100%;        width: auto;
   </div>
 
 </section><!-- /Services Section -->
+
+
+
+
+
+
+
  <!-- Call To Action Section -->
- <section id="call-to-action" class="call-to-action section accent-background">
+ <section id="call-to-action" class="call-to-action  ">
 
   <div class="container">
     <div class="row justify-content-center" data-aos="zoom-in" data-aos-delay="100">
       <div class="col-xl-10">
         <div class="text-center">
-          <h2>Plug n Play Integrations: Easily connect your store with our automated API integration.</h2>
-          <a class="cta-btn" href="#">Get Free Consultation</a>
+          <h2 class="text-white">Plug n Play Integrations: Easily connect your store with our automated API integration.</h2>
+          <a class="cta-btn" href="contact.html">Get Free Consultation</a>
         </div>
       </div>
     </div>
@@ -406,15 +1190,15 @@ height: 100%;        width: auto;
 </section><!-- /Call To Action Section -->
 
 <section class="main-benifit-container">
-  <div class=" col-lg-8 mx-auto  text-center ">
-    <h1>Reliable eCommerce Shipping with Shipxpeed </h1>
+  <div class=" col-lg-8 mx-auto  text-center benifit-header ">
+    <h2>Reliable eCommerce Shipping with Shipxpeed </h2>
 <p>At Shipxpeed, we recognize the importance of integration in simplifying your shipping process. Our platform supports connections with multiple couriers and sales channels to help you manage shipments efficiently.</p>
   </div>
-<div class="benifits">
-  <div class="timeline">
+<div class="benifits p-3">
+  <div class="timeline"  data-aos="zoom-out" data-aos-delay="100">
     <div class="custom"></div>
     <div class="icon">
-      <span><i class="fa fa-star"></i></span>
+      <span></span>
     </div>
     <div class="info">
       <h2>Simplified Shipping:
@@ -422,10 +1206,10 @@ height: 100%;        width: auto;
       <p>Our platform helps you manage eCommerce shipments from a single dashboard, reducing the need to switch between multiple courier websites or channels. This improves efficiency and minimizes manual effort.</p>
     </div>
   </div>
-  <div class="timeline box-right">
+  <div class="timeline box-right"  data-aos="zoom-out" data-aos-delay="200">
     <div class="custom"></div>
     <div class="icon">
-      <span><i class="fa fa-star"></i></span>
+      <span></span>
     </div>
     <div class="info">
       <h2>Customizable Options:
@@ -433,10 +1217,10 @@ height: 100%;        width: auto;
       <p>We understand that every business has unique shipping needs. That's why we offer customizable integration options, allowing you to tailor our platform to meet your specific requirements.</p>
     </div>
   </div>
-  <div class="timeline">
+  <div class="timeline"  data-aos="zoom-out" data-aos-delay="300">
     <div class="custom"></div>
     <div class="icon">
-      <span><i class="fa fa-star"></i></span>
+      <span></span>
     </div>
     <div class="info">
       <h2>Shipment Updates:
@@ -444,10 +1228,10 @@ height: 100%;        width: auto;
       <p>Easily monitor your shipments through our platform, keeping you informed about their movement and delivery progress. Get timely notifications to stay updated on important shipping milestones.</p>
     </div>
   </div>
-  <div class="timeline box-right">
+  <div class="timeline box-right"  data-aos="zoom-out" data-aos-delay="400">
     <div class="custom"></div>
     <div class="icon">
-      <span><i class="fa fa-star"></i></span>
+      <span></span>
     </div>
     <div class="info">
       <h2>Effortless Automation:
@@ -458,264 +1242,613 @@ height: 100%;        width: auto;
 </div>
 </section>
 
-<section id="call-to-action" class="call-to-action section accent-background">
+<section class="whatsapp-update-section position-relative text-white">
+  <div class="overlay"></div>
+  <div class="container py-5 position-relative" style="z-index: 1;">
+    <div class="row align-items-center">
 
+      <!-- Left Content -->
+      <div class="col-md-6 mb-4 mb-md-0" data-aos="fade-right">
+        <h2 class="mb-3 text-white">
+          Keep Your Buyers Informed. Build Trust. Drive Repeat Sales.
+        </h2>
+        <p class="lead text-light mb-4">
+          Enhance your customer experience with our WhatsApp Engage Service—a smart and reliable way to keep your buyers updated at every step of their order journey.
+        </p>
+        <ul class="text-light lead mb-4">
+          <li>Order Picked Up</li>
+          <li>Out for Delivery</li>
+          <li>Delivered Successfully</li>
+          <li>Delivery Delayed or Failed</li>
+          <li>Return/Exchange Updates</li>
+        </ul>
+        <a href="https://wa.link/fig1tw" target="_blank" class="btn btn-success btn-lg">
+          <i class="bi bi-whatsapp me-2"></i> Enable WhatsApp Updates
+        </a>
+      </div>
+
+      <!-- Right Image Card -->
+      <div class="col-md-6 d-flex justify-content-center" data-aos="fade-left">
+        <div class="whatsapp-card  rounded  shadow">
+          <img src="./assets/img/WhatsApp-mockup.jpeg" alt="WhatsApp Delivery Update" class="img-fluid rounded card-img-custom" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="sharktank-section">
   <div class="container">
-    <div class="row justify-content-center" data-aos="zoom-in" data-aos-delay="100">
-      <div class="col-xl-10">
-        <div class="text-center">
-          <h2>Reliable COD Remittance: Receive your payments within the standard processing time, ensuring a consistent cash flow for your business.</h2>
-          <a class="cta-btn" href="#">Get Free Consultation</a>
+    <div class="row align-items-center mb-5">
+      <!-- Left Content -->
+      <div class="col-md-6 sharktank-left">
+        <h2>As Seen on <img src="/assets/img/sharktanklogo.png" alt="" class="shark-logo-img"></h2>
+        <p>We’re proud to power logistics for some of India’s boldest brands featured on <strong>Shark Tank India</strong>. Our tech-driven courier solutions help scale startups and established businesses with speed, precision, and reliability.</p>      </div>
+
+      <!-- Right Infinite Logo Slider -->
+      <div class="col-md-6">
+        <div class="logo-slider-wrapper">
+          <h5 class="text-dark fw-semibold mb-3">Brands Featured on Shark Tank India</h5>
+          <div class="shark-logo-slider">
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark.JPG" alt="Brand 1" /></div>
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark1.JPG" alt="Brand 2" /></div>
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark2.WEBP" alt="Brand 3" /></div>
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark3.JPG" alt="Brand 4" /></div>
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark4.JPG" alt="Brand 5" /></div>
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark5.PNG" alt="Brand 6" /></div>
+
+            <!-- Duplicate for seamless infinite scroll -->
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark.JPG" alt="Brand 1" /></div>
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark1.JPG" alt="Brand 2" /></div>
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark2.WEBP" alt="Brand 3" /></div>
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark3.JPG" alt="Brand 4" /></div>
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark4.JPG" alt="Brand 5" /></div>
+            <div class="shark-logo-slide"><img src="./assets/img/sharkimages/shark5.PNG" alt="Brand 6" /></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-</section><!-- /Call To Action Section -->
-     
 
-<!-- teamsection -->
+  
+</section>
 
-
-<section id="team" class="team section light-background">
+<section id="team" class="team-section">
 
   <!-- Section Title -->
   <div class="container section-title" data-aos="fade-up">
     <h2>Reliable Support From Our Team</h2>
+    <p class="subtitle">Dedicated professionals ensuring your shipping success</p>
   </div><!-- End Section Title -->
 
   <div class="container">
     <div class="row justify-content-center gy-4">
   
-      <!-- Step 1 -->
-      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
-        <div class="team-item item-cyan position-relative">
-          <div class="icon">
-            <img src="https://storage.googleapis.com/a1aa/image/ybpZnjIdkyG8eMjQjZBx3uF5taAFhJwiEzAZp97yUMQ.jpg" alt="Sync Shipments" class="w-100 h-100">
+      <!-- Support Item 1 -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="support-card">
+          <div class="icon-wrapper">
+            <div class="icon-circle">
+              <i class="fas fa-headset"></i>
+            </div>
           </div>
-          <a href="team-details.html" class="stretched-link">
-            <h3>Proper Customer Support</h3>
-          </a>
-          <p>Our dedicated team is here to assist you at every step, ensuring flawless shipping operations. We are committed to providing timely support and guidance to help your business succeed.</p>
+          <div class="content">
+            <h3>24/7 Customer Support</h3>
+            <p>Our dedicated team is here to assist you at every step, ensuring flawless shipping operations with timely support and guidance.</p>
+          
+          </div>
+          <div class="hover-effect"></div>
         </div>
       </div>
   
-      <!-- Step 2 -->
-      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
-        <div class="team-item item-orange position-relative">
-          <div class="icon">
-            <img src="https://storage.googleapis.com/a1aa/image/QlzcWWWuD2JlX7P2SwFUlEYYllKnjNrgq0C0U4ei658.jpg" alt="Choose Courier Partner" class="w-100 h-100">
+      <!-- Support Item 2 -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="support-card">
+          <div class="icon-wrapper">
+            <div class="icon-circle">
+              <i class="fas fa-code-branch"></i>
+            </div>
           </div>
-          <a href="team-details.html" class="stretched-link">
-            <h3>Tech Support For Integration</h3>
-          </a>
-          <p>Our experts are available to assist with your integration needs, providing reliable guidance and solutions to ensure an efficient setup for your business.</p>
+          <div class="content">
+            <h3>Tech Integration Support</h3>
+            <p>Our experts assist with API integration, providing reliable guidance and solutions for seamless system connectivity.</p>
+         
+          </div>
+          <div class="hover-effect"></div>
         </div>
       </div>
   
-      <!-- Step 3 -->
-      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
-        <div class="team-item item-teal position-relative">
-          <div class="icon">
-            <img src="https://storage.googleapis.com/a1aa/image/CzDDYGjGwTgiWOUgw7ScIAY0-iu-TQgKpLFZHmW65Bk.jpg" alt="Create Shipping Label" class="w-100 h-100">
+      <!-- Support Item 3 -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="support-card">
+          <div class="icon-wrapper">
+            <div class="icon-circle">
+              <i class="fas fa-weight"></i>
+            </div>
           </div>
-          <a href="team-details.html" class="stretched-link">
+          <div class="content">
             <h3>Weight Discrepancy Management</h3>
-          </a>
-          <p>We ensure complete transparency by sharing the exact weight information received from our courier partners with our clients.</p>
+            <p>We ensure complete transparency by sharing exact weight information from our courier partners with clients.</p>
+          
+          </div>
+          <div class="hover-effect"></div>
         </div>
       </div>
   
     </div>
   </div>
+
+</section>
+
+
+
+
+
+<div class="container-testimonial"  data-aos="fade-up">
+  <h1 class="testimonial-heading">What Our Clients Say</h1>
+  <p class="testimonial-subheading">Hear from our satisfied customers</p>
+
+  <div class="testimonials">
+    <ul>
+      <li  data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1534339480783-6816b68be29c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aW5kaWFuJTIwbWFufGVufDB8fDB8fHwwhttps://randomuser.me/api/portraits/men/75.jpg" alt="Client 1">
+        <p>"Very happy with the service. The team was helpful and completed my work on time."</p>
+        <h1>Rajesh Kumar</h1>
+      </li>
+      <li  data-aos-delay="300">
+        <img src="https://images.unsplash.com/flagged/photo-1571367034861-e6729ad9c2d5?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aW5kaWFuJTIwbWFufGVufDB8fDB8fHww" alt="Client 2">
+        <p>"Everything was smooth and professional. I would recommend them to my friends."</p>
+        <h1>Anshul Sharma</h1>
+      </li>
+      <li  data-aos-delay="400">
+        <img src="https://images.unsplash.com/photo-1530268729831-4b0b9e170218?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGluZGlhbiUyMG1hbnxlbnwwfHwwfHx8MA%3D%3D" alt="Client 3">
+        <p>"Great experience. The support team answered all my questions and guided me well."</p>
+        <h1>Amit Verma</h1>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+
+<!-- FAQ Section -->
+<section id="faq" class="faq">
+  <div class="faq-container">
+    <div class="row">
+      <!-- Left Column (5) - FAQ Heading and Description -->
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="faq-header">
+          <div class="faq-main-header">FAQ</div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Stay current with all the latest information, trends, and industry expectations.</p>
+        </div>
+       
+      </div>
+      
+      <!-- Right Column (7) - Accordion -->
+      <div class="col-lg-7" data-aos="fade-left" data-aos-delay="100">
+        <div class="accordion" id="faqAccordion">
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                What is Shipxpeed?
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p><strong>Shipxpeed</strong> is a courier aggregator platform that empowers businesses to efficiently navigate their shipping needs across diverse carriers and delivery channels.</p>
+                <p>Businesses can seamlessly integrate their shipping operations, access multiple courier services, and streamline the process of sending packages to customers.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+              How does Shipxpeed work?
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p>Shipxpeed works by providing a platform where businesses can manage their shipping operations efficiently. It integrates with various courier services, allowing businesses to compare rates, generate shipping labels, track shipments, and streamline the shipping process.</p>
+                <p><strong>Our AI-enabled carrier recommendation</strong>—SmartSelect—analyzes multiple factors, including shipping cost, delivery SLA, pickup performance, POD facilities, and courier serviceability, to recommend the best courier for your shipment.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingThree">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+               How can I integrate my eCommerce store with Shipxpeed?
+              </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p>Shipxpeed provides easy-to-use integration tools and plugins for most major eCommerce platforms. Simply follow the step-by-step guide provided on our website, or reach out to our support team for assistance.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingFour">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                Which courier partners are integrated with Shipxpeed?
+              </button>
+            </h2>
+            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p>Shipxpeed has partnered with a wide range of leading courier companies in India, including <strong>Xpressbees, DTDC, Delhivery</strong>, and many more. This ensures that our users have access to the broadest pincode coverage and the best delivery options available.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingFive">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                How will Shipxpeed help in reducing shipping costs?
+              </button>
+            </h2>
+            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p>Shipxpeed's Shipping Automation platform offers features such as courier prioritisation, bulk shipping actions, and automated workflows. These functionalities collectively help businesses reduce operational overheads and avail the best shipping rates.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingSix">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+            How does Shipxpeed calculate shipping charges?
+              </button>
+            </h2>
+            <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p>Shipping charges are calculated based on factors such as package dimensions, weight, destination, and selected shipping service. Shipxpeed provides <strong>real-time shipping rates</strong> for different carriers. You can check the prices by connecting with us at <strong> sales@shipxpeed.com</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingSeven">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+             Does Shipxpeed offer security cover for lost shipments?
+              </button>
+            </h2>
+            <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p>Yes, Shipxpeed offers <strong>security cover for lost shipments</strong> to provide coverage against loss, damage, or theft during transit. For more details, connect with us at <strong>support@shipxpeed.com</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingEight">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight">
+              How does Shipxpeed handle shipping to remote or rural areas?
+              </button>
+            </h2>
+            <div id="collapseEight" class="accordion-collapse collapse" aria-labelledby="headingEight" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p>Shipxpeed works with its network of courier partners to reach remote or rural areas. While delivery times can vary, Shipxpeed endeavors to ensure <strong>timely and reliable delivery</strong> to all locations within its service network.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingNine">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNine" aria-expanded="false" aria-controls="collapseNine">
+        What is the pricing of the platform?
+              </button>
+            </h2>
+            <div id="collapseNine" class="accordion-collapse collapse" aria-labelledby="headingNine" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <p><strong>Shipxpeed is free</strong> for all operating e-commerce sellers, regardless of their current growth phase. You only need to pay freight charges when you ship an order. You can also avail other value-added services by contacting your dedicated shipping advisor or our customer support desk.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- End FAQ Column -->
+    </div>
+  </div>
+</section><!-- /FAQ Section -->
+
+<section id="contact" class="contact-section">
+  <!-- Section Title -->
+  <div class=" section-title" data-aos="fade-up">
+    <h2>GET IN TOUCH</h2>
+    <p>We are here to assist you anytime. Contact us today!</p>
+  </div><!-- End Section Title -->
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    
+
+    <div class="contact-container">
+      <div class="row">
+          
+          <!-- Left Side: Company Details -->
+          <div class="col-lg-6 info-section">
+              <h2>"Our team is here to help. Contact us for any queries or suggestions."
+              </h2>
+              
+              <div class="contact-detail">
+                <i class="fas fa-building"></i>
+                <div>
+                  <h4>Corporate Office</h4>
+                  <p>X-9/38-A, Ground Floor,
+                    Near Moni Baba Mandir,
+                    Delhi – 110053,
+                    India
+                    </p>
+                </div>
+              </div>
+              
+            
+              
+              <div class="contact-detail">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                  <h4>Contact:</h4>
+                  <p>+91-9871670388</p>
+                </div>
+              </div>
+              
+              <div class="contact-detail">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <p><a href="mailto:support@shipxpeed.com" >support@shipxpeed.com</a></p>
+                </div>
+              </div>
+              
+              <div class="contact-detail">
+                <i class="fas fa-globe"></i>
+                <div>
+                  <p><a href="https://www.shipxpeed.com" target="_blank">www.shipxpeed.com</a></p>
+                </div>
+              </div>
+               <div class="social-links d-flex justify-content-center justify-content-md-start mt-3">
+            <a href="https://x.com/shipxpeed?s=21"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61574638229993"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/shipxpeedofficial?igsh=bzR6OG04aG5sdXY2&utm_source=qr"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/shipxpeed/"><i class="bi bi-linkedin"></i></a>
+          </div>
+          </div>
   
-
-</section><!-- /Team Section -->
-
-
-
-    <!-- Clients Section -->
-    <section id="clients" class="clients section light-background">
-
-      <div class="container" data-aos="fade-up">
-
-        <div class="row gy-4">
-
-          <div class="col-xl-2 col-md-3 col-6 client-logo">
-            <img src="assets/img/clients/client-1.png" class="img-fluid" alt="">
-          </div><!-- End Client Item -->
-
-          <div class="col-xl-2 col-md-3 col-6 client-logo">
-            <img src="assets/img/clients/client-2.png" class="img-fluid" alt="">
-          </div><!-- End Client Item -->
-
-          <div class="col-xl-2 col-md-3 col-6 client-logo">
-            <img src="assets/img/clients/client-3.png" class="img-fluid" alt="">
-          </div><!-- End Client Item -->
-
-          <div class="col-xl-2 col-md-3 col-6 client-logo">
-            <img src="assets/img/clients/client-4.png" class="img-fluid" alt="">
-          </div><!-- End Client Item -->
-
-          <div class="col-xl-2 col-md-3 col-6 client-logo">
-            <img src="assets/img/clients/client-5.png" class="img-fluid" alt="">
-          </div><!-- End Client Item -->
-
-          <div class="col-xl-2 col-md-3 col-6 client-logo">
-            <img src="assets/img/clients/client-6.png" class="img-fluid" alt="">
-          </div><!-- End Client Item -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Clients Section -->
-
-   
-
-   
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>GET IN TOUCH
-        </h2>
-        <p>We are here to assist you anytime. Contact us today!
-
-        </p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="mb-4" data-aos="fade-up" data-aos-delay="200">
-          <iframe style="border:0; width: 100%; height: 270px;" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d48389.78314118045!2d-74.006138!3d40.710059!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a22a3bda30d%3A0xb89d1fe6bc499443!2sDowntown%20Conference%20Center!5e0!3m2!1sen!2sus!4v1676961268712!5m2!1sen!2sus" frameborder="0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div><!-- End Google Maps -->
-
-        <div class="row gy-4">
-
-          <div class="col-lg-4">
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-              <i class="bi bi-geo-alt flex-shrink-0"></i>
-              <div>
-                <h3>Address</h3>
-                <p> X-9/38-A GROUND FLOOR Delhi - 110053</p>
-              </div>
-            </div><!-- End Info Item -->
-
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-              <i class="bi bi-telephone flex-shrink-0"></i>
-              <div>
-                <h3>Call Us</h3>
-                <p><a href="tel:+919871670388" class="text-decoration-none">+91 98716 70388</a></p>
-              </div>
-            </div><!-- End Info Item -->
-            
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="500">
-              <i class="bi bi-envelope flex-shrink-0"></i>
-              <div>
-                <h3>Email Us</h3>
-                <p><a href="mailto:support@Shipxpeed.com" class="text-decoration-none">support@Shipxpeed.com</a></p>
-              </div>
-            </div><!-- End Info Item -->
-            
-
+          <!-- Right Side: Form -->
+          <div class="col-lg-6 form-container">
+              <h3 class="form-title">Get Our Discounted Prices!</h3>
+              <form action="https://themewagon.github.io/OnePage/forms/contact.php" method="post" class="php-email-form">
+                  <div class="form-group">
+                      <label for="name">Name</label>
+                      <input type="text" id="name" name="name" class="form-control" placeholder="Enter Name" required>
+                  </div>
+                  
+                  <div class="form-group">
+                      <label for="email">Email</label>
+                      <input type="email" id="email" name="email" class="form-control" placeholder="Enter Email" required>
+                  </div>
+  
+                  <div class="form-group">
+                      <label for="phone">Phone</label>
+                      <input type="text" id="phone" name="phone" class="form-control" placeholder="Enter Phone" required>
+                  </div>
+  
+                  <div class="form-group">
+                      <label for="purpose">You Are Here For</label>
+                      <select id="purpose" name="purpose" class="form-control">
+                          <option selected>Choose Your Requirements</option>
+                          <option value="logistics">Logistics Solutions</option>
+                          <option value="shipping">Shipping Services</option>
+                          <option value="tracking">Order Tracking</option>
+                      </select>
+                  </div>
+  
+                  <button type="submit" class="form-submit">Submit</button>
+              </form>
           </div>
-
-          <div class="col-lg-8">
-            <form action="https://themewagon.github.io/OnePage/forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
-
-                <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
-                </div>
-
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
-                </div>
-
-              </div>
-            </form>
-          </div><!-- End Contact Form -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Contact Section -->
-
-  </main>
-
-  <footer id="footer" class="footer light-background">
-
-    <div class="container footer-top">
-      <div class="row gy-4 justify-content-between">
-        <div class="col-lg-5 col-md-12 footer-about">
-          <a href="index-2.html" class="logo d-flex align-items-center">
-            <img src="./assets/img/newlogo.PNG" alt="">
-          </a>
-          <p><strong>Shipxpeed</strong> is a reliable shipping solutions website that helps you send and track items efficiently.</p>
-          <div class="social-links d-flex mt-4">
-            <a href="#"><i class="bi bi-twitter-x"></i></a>
-            <a href="#"><i class="bi bi-facebook"></i></a>
-            <a href="#"><i class="bi bi-instagram"></i></a>
-            <a href="#"><i class="bi bi-linkedin"></i></a>
-          </div>
-        </div>
-
-     
-
-        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
-          <h4>Contact Us</h4>
-          <p> X-9/38-A GROUND FLOOR Delhi  , Near Moni Baba Mandir </p>
-          <p>110053</p>
-          <p>India</p>
-          <p class="mt-4"><strong>Phone:</strong> <span>+919871670388</span></p>
-          <p><strong>Email:</strong> <span> support@Shipxpeed.com</span></p>
-        </div>
-
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span>  <span>2025 Shipxpeed  Logistics LLP. All rights reserved.</span></p>
+    
+  </main>
+
+  <footer id="footer" class="footer light-background"  >
+    <h3>
+      Made in India 
+      <img src="https://flagcdn.com/w40/in.png" alt="India Flag" style="width: 24px; height: auto; margin-left: 8px;">
+    </h3>
+       <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span>  <span>2025 ShipXpeed Logistics  Pvt. Ltd. All rights reserved.</span></p>
       <div class="credits">
         <!-- All the links in the footer should remain intact. -->
         <!-- You can delete the links only if you've purchased the pro version. -->
         <!-- Licensing information: https://bootstrapmade.com/license/ -->
         <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        <a href="https://bootstrapmade.com/"> Privacy & Policy</a><a href="https://themewagon.com/">| Refund & Cancellation |
-          <a href="https://bootstrapmade.com/">  Terms & Conditions</a></div>
+        <a href="/privacy&policy.html"> Privacy & Policy</a><a href="/refund&cancelation.html">| Refund & Cancellation |
+          <a href="terms&condition.html">  Terms & Conditions</a></div>
     </div>
 
   </footer>
+
+  <!-- WhatsApp Floating Icon -->
+<a
+href="https://wa.link/fig1tw" 
+class="whatsapp-float" 
+target="_blank" 
+title="Chat with us on WhatsApp"
+>
+<i class="fab fa-whatsapp"></i>
+</a>
 
   <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   <!-- Preloader -->
-  <div id="preloader"></div>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
+<!-- Preloader -->
+
+ 
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
       var myModal = new bootstrap.Modal(document.getElementById('exampleModal'));
       myModal.show();
     });
+
+
+  document.addEventListener('DOMContentLoaded', function() {
+      // Main Slider Functionality
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.dot');
+      const prevBtn = document.querySelector('.slider-prev');
+      const nextBtn = document.querySelector('.slider-next');
+      let currentSlide = 0;
+      let slideInterval;
+      const slideDuration = 6000; // 6 seconds
+      
+      // Initialize slider
+      function initSlider() {
+          if (slides.length === 0) return;
+          
+          slides[currentSlide].classList.add('active');
+          dots[currentSlide].classList.add('active');
+          
+          // Start auto slide
+          startSlideInterval();
+          
+          // Animate numbers in stats slide
+          if (document.querySelector('.stat-number')) {
+              animateNumbers();
+          }
+      }
+      
+      // Go to specific slide
+      function goToSlide(n) {
+          slides[currentSlide].classList.remove('active');
+          dots[currentSlide].classList.remove('active');
+          
+          // Determine animation direction
+          if (n > currentSlide) {
+              slides[currentSlide].classList.add('next');
+          } else if (n < currentSlide) {
+              slides[currentSlide].classList.add('prev');
+          }
+          
+          currentSlide = (n + slides.length) % slides.length;
+          
+          slides[currentSlide].classList.add('active');
+          dots[currentSlide].classList.add('active');
+          
+          // Reset animation classes
+          setTimeout(() => {
+              slides.forEach(slide => {
+                  slide.classList.remove('next', 'prev');
+              });
+          }, 1000);
+          
+          // Animate numbers if on stats slide
+          if (slides[currentSlide].dataset.slide === "3") {
+              animateNumbers();
+          }
+      }
+      
+      // Next slide
+      function nextSlide() {
+          goToSlide(currentSlide + 1);
+          resetSlideInterval();
+      }
+      
+      // Previous slide
+      function prevSlide() {
+          goToSlide(currentSlide - 1);
+          resetSlideInterval();
+      }
+      
+      // Start auto slide interval
+      function startSlideInterval() {
+          slideInterval = setInterval(nextSlide, slideDuration);
+      }
+      
+      // Reset auto slide interval
+      function resetSlideInterval() {
+          clearInterval(slideInterval);
+          startSlideInterval();
+      }
+      
+      // Event listeners
+      nextBtn.addEventListener('click', nextSlide);
+      prevBtn.addEventListener('click', prevSlide);
+      
+      dots.forEach(dot => {
+          dot.addEventListener('click', function() {
+              const slideIndex = parseInt(this.dataset.slide) - 1;
+              goToSlide(slideIndex);
+              resetSlideInterval();
+          });
+      });
+      
+      // Animate numbers in stats
+      function animateNumbers() {
+          const statNumbers = document.querySelectorAll('.stat-number');
+          
+          statNumbers.forEach(stat => {
+              const target = parseInt(stat.dataset.count);
+              const duration = 2000; // 2 seconds
+              const step = target / (duration / 16); // 60fps
+              
+              let current = 0;
+              const increment = () => {
+                  current += step;
+                  if (current < target) {
+                      stat.textContent = Math.floor(current).toLocaleString();
+                      requestAnimationFrame(increment);
+                  } else {
+                      stat.textContent = target.toLocaleString();
+                  }
+              };
+              
+              increment();
+          });
+      }
+      
+      // Testimonial slider functionality
+      const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+      const testimonialPrev = document.querySelector('.testimonial-prev');
+      const testimonialNext = document.querySelector('.testimonial-next');
+      let currentTestimonial = 0;
+      
+      if (testimonialSlides.length > 0) {
+          function showTestimonial(n) {
+              testimonialSlides[currentTestimonial].classList.remove('active');
+              currentTestimonial = (n + testimonialSlides.length) % testimonialSlides.length;
+              testimonialSlides[currentTestimonial].classList.add('active');
+          }
+          
+          function nextTestimonial() {
+              showTestimonial(currentTestimonial + 1);
+          }
+          
+          function prevTestimonial() {
+              showTestimonial(currentTestimonial - 1);
+          }
+          
+          testimonialNext.addEventListener('click', nextTestimonial);
+          testimonialPrev.addEventListener('click', prevTestimonial);
+          
+          // Auto cycle testimonials
+          setInterval(nextTestimonial, 5000);
+      }
+      
+      // Initialize the slider
+      initSlider();
+  });
   </script>
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -729,7 +1862,13 @@ height: 100%;        width: auto;
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
-
+  <script>
+    AOS.init({
+      duration: 800,
+      offset: 120,
+      once: true
+    });
+  </script>
 </body>
 
 

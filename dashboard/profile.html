@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- [Head] start -->
+
+
+<!-- Mirrored from themewagon.github.io/Mantis-Bootstrap/dashboard/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 12 Mar 2025 08:14:08 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <title>Shipxpeed dashboard</title>
+  <!-- [Meta] -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Mantis is made using Bootstrap 5 design framework. Download the free admin template & use it for your project.">
+  <meta name="keywords" content="Mantis, Dashboard UI Kit, Bootstrap 5, Admin Template, Admin Dashboard, CRM, CMS, Bootstrap Admin Template">
+  <meta name="author" content="CodedThemes">
+
+   <!-- [Favicon] icon -->
+   <link rel="icon" href="/dashboard-asset/images/minilogo.png" type="image/x-icon"> <!-- [Google Font] Family -->
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" id="main-font-link">
+   <!-- [Tabler Icons] https://tablericons.com -->
+   <link rel="stylesheet" href="../dashboard-asset/fonts/tabler-icons.min.css" >
+   <!-- [Feather Icons] https://feathericons.com -->
+   <link rel="stylesheet" href="../dashboard-asset/fonts/feather.css" >
+   <!-- [Font Awesome Icons] https://fontawesome.com/icons -->
+   <link rel="stylesheet" href="../dashboard-asset/fonts/fontawesome.css" >
+   <!-- [Material Icons] https://fonts.google.com/icons -->
+   <link rel="stylesheet" href="../dashboard-asset/fonts/material.css" >
+   
+   <link rel="stylesheet" href="../dashboard-asset/css/style.css" id="main-style-link" >
+   <link rel="stylesheet" href="../dashboard-asset/css/style-preset.css" >
+   <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+   <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+
+</head>
+<style>
+  .card-header {
+      font-weight: bold;
+      background: #f8f9fa;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  }
+  .edit-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #007bff;
+  }
+  .badge-verify {
+      background-color: #ff6347;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+  }
+  .verified-check {
+      color: #28a745;
+      font-size: 16px;
+  }
+  .password-container {
+            position: relative;
+        }
+        .password-container i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: gray;
+        }
+        .form-card {
+            max-width: 500px;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+</style>
+<body data-pc-preset="preset-1" data-pc-direction="ltr" data-pc-theme="light">
+  <!-- [ Pre-loader ] start -->
+<div class="loader-bg">
+  <div class="loader-track">
+    <div class="loader-fill"></div>
+  </div>
+</div>
+<!-- [ Pre-loader ] End -->
+ <!-- [ Sidebar Menu ] start -->
+<nav class="pc-sidebar">
+  <div class="navbar-wrapper ">
+    <div class="m-header">
+      <a href="index.html" class="b-brand text-primary">
+        <!-- ========   Change your logo from here   ============ -->
+        <img src="../dashboard-asset//images/newlogo1.PNG" >
+      </a>
+    </div>
+    <div class="sidebar border">
+      <ul class="nav flex-column sidebar-menu p-3">
+        <!-- Dashboard -->
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link  d-flex justify-content-between">
+            <span><i class="ti ti-dashboard"></i><span class="ms-2">Dashboard</span></span>
+          </a>
+        </li>
+    
+        <!-- Orders -->
+        <li class="nav-item">
+          <a href="orders.html" class="nav-link d-flex justify-content-between">
+            <span><i class="ti ti-shopping-cart"></i><span class="ms-2">Orders</span></span>
+          </a>
+        </li>
+    
+        <!-- NDR -->
+        <li class="nav-item">
+          <a href="ndr.html" class="nav-link d-flex justify-content-between">
+            <span><i class="ti ti-alert-circle"></i><span class="ms-2">NDR</span></span>
+          </a>
+        </li>
+    
+        <!-- Billings (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#billingMenu" role="button">
+            <span><i class="ti ti-wallet"></i><span class="ms-2">Billings</span></span>
+            <i class="ti ti-chevron-down"></i>
+          </a>
+          <div class="collapse" id="billingMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="Passbook.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Passbook</span></a></li>
+              <li><a href="cod-remittance.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">COD Remittance</span></a></li>
+              <li><a href="shipping-charges.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Shipping Charges</span></a></li>
+              <li><a href="all-recharges.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">All Recharges</span></a></li>
+              <li><a href="invoice.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Invoices</span></a></li>
+              <li><a href="credit-receipts.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Credit Receipts</span></a></li>
+            </ul>
+          </div>
+        </li>
+    
+        <!-- Tools (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#toolsMenu" role="button">
+            <span><i class="ti ti-settings"></i><span class="ms-2">Tools</span></span>
+            <i class="ti ti-chevron-down"></i>
+          </a>
+          <div class="collapse" id="toolsMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="rate-calculator.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Rate Calculator</span></a></li>
+              <li><a href="shipment-pricelist.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Shipment Price List</span></a></li>
+              <li><a href="activity-logs.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Activity Logs</span></a></li>
+              <li><a href="courier-manage.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Courier Manage</span></a></li>
+              <li><a href="report-download.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Report Download</span></a></li>
+              <li><a href="track-order.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Track Order</span></a></li>
+              <li><a href="weight-discrepancy.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Weight Discrepancy</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="warehouse.html" class="nav-link d-flex justify-content-between">
+            <span><i class="ti ti-building-warehouse"></i><span class="ms-2">Warehouse</span></span>
+          </a>
+        </li>
+    
+    
+        <!-- Reports (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#reportsMenu" role="button">
+            <span><i class="ti ti-file-report"></i><span class="ms-2">Reports</span></span>
+            <i class="ti ti-chevron-down"></i>
+          </a>
+          <div class="collapse" id="reportsMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="shipment-reports.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Shipment Reports</span></a></li>
+              <li><a href="orders-reports.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Orders Reports</span></a></li>
+              <li><a href="ndr-reports.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">NDR Reports</span></a></li>
+            </ul>
+          </div>
+        </li>
+    
+        <!-- Others (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#othersMenu" role="button">
+            <span><i class="ti ti-dots-circle-horizontal"></i><span class="ms-2">Others</span></span>
+            <i class="ti ti-chevron-down"></i>
+          </a>
+          <div class="collapse" id="othersMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="order-channels.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Order Channels</span></a></li>
+              <li><a href="customers.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Customers</span></a></li>
+              <li><a href="products.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Products</span></a></li>
+              <li><a href="products-hsn.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Product HSN</span></a></li>
+              <li><a href="order-tags.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Order Tags</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+
+        <!-- setting -->
+
+        
+      </ul>
+    </div>
+    
+
+  </div>
+</nav>
+<!-- [ Sidebar Menu ] end --> <!-- [ Header Topbar ] start -->
+<header class="pc-header">
+  <div class="header-wrapper "> <!-- [Mobile Media Block] start -->
+<div class="me-auto pc-mob-drp ">
+  <ul class="list-unstyled">
+    <!-- ======= Menu collapse Icon ===== -->
+    <li class="pc-h-item pc-sidebar-collapse">
+      <a href="#" class="pc-head-link ms-0" id="sidebar-hide">
+        <i class="ti ti-menu-2"></i>
+      </a>
+    </li>
+    <li class="pc-h-item pc-sidebar-popup">
+      <a href="#" class="pc-head-link ms-0" id="mobile-collapse">
+        <i class="ti ti-menu-2"></i>
+      </a>
+    </li>
+    <li class="dropdown pc-h-item d-inline-flex d-md-none">
+      <a
+        class="pc-head-link dropdown-toggle arrow-none m-0"
+        data-bs-toggle="dropdown"
+        href="#"
+        role="button"
+        aria-haspopup="false"
+        aria-expanded="false"
+      >
+        <i class="ti ti-search"></i>
+      </a>
+      <div class="dropdown-menu pc-h-dropdown drp-search">
+        <form class="px-3">
+          <div class="form-group mb-0 d-flex align-items-center">
+            <i data-feather="search"></i>
+            <input type="search" class="form-control border-0 shadow-none" placeholder="Search here. . .">
+          </div>
+        </form>
+      </div>
+    </li>
+    <li class="pc-h-item d-none d-md-inline-flex">
+      <form class="header-search">
+        <i data-feather="search" class="icon-search"></i>
+        <input type="search" class="form-control" placeholder="Search here. . .">
+      </form>
+    </li>
+  </ul>
+</div>
+<!-- [Mobile Media Block end] -->
+<div class="  d-flex align-items-center">
+   <div class="progress-container">
+    <a class="progress-circle" href="profile.html">
+      25%
+    </a>
+  </div>
+  <div class="header-button-section">
+    <!-- Left Side: Wallet Icon & Balance -->
+    <a href="Passbook.html" class="text-dark">
+      <i class="fas fa-wallet me-2 ms-2"></i> 
+      <span>0 Rupees</span>
+    </a>
+
+    <!-- Right Side: Recharge Button -->
+    <button class="recharge" data-bs-toggle="modal" data-bs-target="#rechargeModal">
+      <i class="fas fa-plus-circle me-2"></i> Recharge
+    </button>
+  </div>
+
+  <div class="menu-icon" data-bs-toggle="offcanvas" data-bs-target="#rightCanvas">
+    ⋮⋮⋮
+</div>  
+<div class="offcanvas offcanvas-end" tabindex="-1" id="rightCanvas">
+  <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Right Sidebar</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+
+      <!-- Progress Circle -->
+      <div class="canvas-progress-container">
+          <a class="canvas-progress-circle" href="profile.html">
+              25%
+          </a>
+      </div>
+
+      <!-- Header Button Section -->
+      <div class="canvas-header-section mt-3 border">
+          <!-- Left Side: Wallet Icon & Balance -->
+          <a href="Passbook.html" class="text-dark text-decoration-none d-flex align-items-center">
+              <i class="fas fa-wallet me-2"></i> 
+              <span>0 Rupees</span>
+          </a>
+
+          <!-- Right Side: Recharge Button -->
+          <button class="canvas-recharge-btn d-flex  rounded" data-bs-toggle="modal" data-bs-target="#rechargeModal">
+              <i class="fas fa-plus-circle"></i> Recharge
+          </button>
+      </div>
+
+      <!-- Quick Actions Dropdown -->
+      <div class="dropdown mt-3">
+          <button class=" quickdropdown dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+              Quick Actions
+          </button>
+          <ul class="dropdown-menu w-100">
+              <li>
+                  <a class="dropdown-item" href="rate-calculator.html" >
+                      <i class="fas fa-plus-circle me-2"></i> Rate calculator
+                  </a>
+              </li>
+              <li>
+                  <a class="dropdown-item" href="tickets.html">
+                      <i class="fas fa-ticket-alt me-2"></i> Ticket
+                  </a>
+              </li>
+              <li>
+                  <a class="dropdown-item" href="add-order.html">
+                      <i class="fas fa-book me-2"></i> Add Order 
+                  </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="track-order.html">
+                    <i class="fas fa-book me-2"></i> Track Order 
+                </a>
+            </li>
+          </ul>
+      </div>
+
+  </div>
+</div>
+<button class="export-btn-ticket" onclick="window.location.href='tickets.html'">Tickets</button>
+  <ul class="">
+
+
+    <li class="dropdown pc-h-item quickaction">
+      <a
+      class="dropdown-toggle   arrow-none me-0 export-btn"
+      data-bs-toggle="dropdown"
+      href="#"
+      role="button"
+      aria-haspopup="false"
+      aria-expanded="false"
+    >
+      <i class="fas fa-bolt me-2"></i> <!-- Icon before text -->
+      Quick Action
+      <i class="fas fa-chevron-down ms-2"></i> <!-- Icon after text -->
+    </a>
+    <div class="dropdown-menu dropdown-notification dropdown-menu-end pc-h-dropdown">
+      <!-- Rate Calculator -->
+      <a href="rate-calculator.html" class="d-flex align-items-center text-decoration-none text-dark mb-2 p-2 border-bottom">
+          <i class="fas fa-calculator me-3 text-primary fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Rate Calculator</h6>
+              <p class="text-muted m-0 small">Calculate your shipping rate</p>
+          </div>
+      </a>
+  
+      <!-- Tickets -->
+      <a href="tickets.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-ticket-alt me-3 text-danger fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Tickets</h6>
+              <p class="text-muted m-0 small">Raise a ticket</p>
+          </div>
+      </a>
+  
+      <!-- Quick Add Order -->
+      <a href="quick-add-order.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-plus-square me-3 text-success fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Quick Add Order</h6>
+              <p class="text-muted m-0 small">Add a new quick order</p>
+          </div>
+      </a>
+  
+      <!-- Add Order -->
+      <a href="add-order.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-box me-3 text-warning fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Add Order</h6>
+              <p class="text-muted m-0 small">Add a new order</p>
+          </div>
+      </a>
+  
+      <!-- Track Order -->
+      <a href="track-order.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-shipping-fast me-3 text-info fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Track Order</h6>
+              <p class="text-muted m-0 small">Track current status of your order</p>
+          </div>
+      </a>
+  
+      <!-- View All Link -->
+      <div class="text-center  pt-2">
+          <a href="all-orders.html" class="text-primary fw-bold">View all</a>
+      </div>
+  </div>
+  
+  
+    </li>
+    <li class="dropdown pc-h-item">
+      <a
+        class="pc-head-link dropdown-toggle arrow-none me-0"
+        data-bs-toggle="dropdown"
+        href="#"
+        role="button"
+        aria-haspopup="false"
+        aria-expanded="false"
+      >
+        <i class="ti ti-mail"></i>
+      </a>
+      <div class="dropdown-menu dropdown-notification dropdown-menu-end pc-h-dropdown">
+        <div class="dropdown-header d-flex align-items-center justify-content-between">
+          <h5 class="m-0">Message</h5>
+          <a href="#!" class="pc-head-link bg-transparent"><i class="ti ti-x text-danger"></i></a>
+        </div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-header px-0 text-wrap header-notification-scroll position-relative" style="max-height: calc(100vh - 215px)">
+          <div class="list-group list-group-flush w-100">
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../dashboard-asset/images/user/avatar-2.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">3:00 AM</span>
+                  <p class="text-body mb-1">It's <b>Cristina danny's</b> birthday today.</p>
+                  <span class="text-muted">2 min ago</span>
+                </div>
+              </div>
+            </a>
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../dashboard-asset/images/user/avatar-1.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">6:00 PM</span>
+                  <p class="text-body mb-1"><b>Aida Burg</b> commented your post.</p>
+                  <span class="text-muted">5 August</span>
+                </div>
+              </div>
+            </a>
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../dashboard-asset/images/user/avatar-3.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">2:45 PM</span>
+                  <p class="text-body mb-1"><b>There was a failure to your setup.</b></p>
+                  <span class="text-muted">7 hours ago</span>
+                </div>
+              </div>
+            </a>
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../dashboard-asset/images/user/avatar-4.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">9:10 PM</span>
+                  <p class="text-body mb-1"><b>Cristina Danny </b> invited to join <b> Meeting.</b></p>
+                  <span class="text-muted">Daily scrum meeting time</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <div class="text-center py-2">
+          <a href="#!" class="link-primary">View all</a>
+        </div>
+      </div>
+    </li>
+    <li class="dropdown pc-h-item header-user-profile">
+      <a
+        class="pc-head-link dropdown-toggle arrow-none me-0"
+        data-bs-toggle="dropdown"
+        href="#"
+        role="button"
+        aria-haspopup="false"
+        data-bs-auto-close="outside"
+        aria-expanded="false"
+      >
+        <img src="../dashboard-asset/images/user/avatar-2.jpg" alt="user-image" class="user-avtar">
+        <span>Stebin Ben</span>
+      </a>
+      <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
+        <div class="dropdown-header">
+          <div class="d-flex mb-1">
+            <div class="flex-shrink-0">
+              <img src="../dashboard-asset/images/user/avatar-2.jpg" alt="user-image" class="user-avtar wid-35">
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <h6 class="mb-1">Stebin Ben</h6>
+              <span>UI/UX Designer</span>
+            </div>
+            <a href="#!" class="pc-head-link bg-transparent"><i class="ti ti-power text-danger"></i></a>
+          </div>
+        </div>
+        <ul class="nav drp-tabs nav-fill nav-tabs" id="mydrpTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="drp-t1"
+              data-bs-toggle="tab"
+              data-bs-target="#drp-tab-1"
+              type="button"
+              role="tab"
+              aria-controls="drp-tab-1"
+              aria-selected="true"
+              ><i class="ti ti-user"></i> Profile</button
+            >
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="drp-t2"
+              data-bs-toggle="tab"
+              data-bs-target="#drp-tab-2"
+              type="button"
+              role="tab"
+              aria-controls="drp-tab-2"
+              aria-selected="false"
+              ><i class="ti ti-settings"></i> Setting</button
+            >
+          </li>
+        </ul>
+        <div class="tab-content" id="mysrpTabContent">
+          <div class="tab-pane fade show active" id="drp-tab-1" role="tabpanel" aria-labelledby="drp-t1" tabindex="0">
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-edit-circle"></i>
+              <span>Edit Profile</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-user"></i>
+              <span>View Profile</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-clipboard-list"></i>
+              <span>Social Profile</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-wallet"></i>
+              <span>Billing</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-power"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+          <div class="tab-pane fade" id="drp-tab-2" role="tabpanel" aria-labelledby="drp-t2" tabindex="0">
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-help"></i>
+              <span>Support</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-user"></i>
+              <span>Account Settings</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-lock"></i>
+              <span>Privacy Center</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-messages"></i>
+              <span>Feedback</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-list"></i>
+              <span>History</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+ </div>
+ 
+</header>
+
+
+
+
+  <!-- [ Main Content ] start -->
+  <div class="pc-container">
+    <div class="pc-content">
+      <section class="h-100">
+        <div class=" h-100">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-12">
+                    <div class="card position-relative">
+                        <div class="rounded-top text-white d-flex flex-column align-items-center" style="background-color: #000; height: 200px;">
+                            <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-profiles/avatar-1.webp" 
+                                 alt="Profile Image" 
+                                 class="img-fluid img-thumbnail mt-4" 
+                                 style="width: 120px; height: 120px; object-fit: cover; z-index: 1; border-radius: 50%;">
+                            <h5 class="text-white mt-2">Andy Horwitz</h5>
+                        </div>
+        
+                        <div class="p-4 text-black bg-body-tertiary">
+                            <div class="d-flex flex-wrap justify-content-around text-center py-3 text-body">
+                                <!-- Wallet Section -->
+                                <div class="d-flex flex-column align-items-center">
+                                    <i class="fas fa-wallet fa-lg text-primary"></i>
+                                    <p class="small text-muted mb-0">Wallet</p>
+                                    <p class="mb-1 h5">$1,500</p>
+                                </div>
+        
+                                <!-- Profile Status Section -->
+                                <div class="d-flex flex-column align-items-center">
+                                    <i class="fas fa-user-check fa-lg text-success"></i>
+                                    <p class="small text-muted mb-0">Profile Status</p>
+                                    <p class="mb-1 h5 text-white px-3 py-1 bg-success rounded-pill">Verified</p>
+                                </div>
+        
+                                <!-- Milestone Section -->
+                                <div class="d-flex flex-column align-items-center">
+                                    <i class="fas fa-chart-line fa-lg text-warning"></i>
+                                    <p class="small text-muted mb-0">Milestone</p>
+                                    <p class="mb-1 h5">75%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class=" mt-2 row">
+              <!-- Button Group for Tabs -->
+              <div class="d-flex justify-content-start border-bottom">
+                  <button class="btn btn-light  border-bottom active" id="profileCompletionTab">Profile Completion</button>
+                  <button class="btn btn-light mx-2 border-bottom" id="myProfileTab">My Profile</button>
+                  <button class="btn btn-light mx-2 border-bottom" id="changePasswordTab">Change Password</button>
+              </div>
+          
+              <!-- Tab Content Section -->
+              <div class="mt-3 p-2">
+                  <div id="profileCompletionContent">
+                      <h5>Profile Completion</h5>
+                      <p>Your profile is 75% complete. Update your details to reach 100%.</p>
+                      <div class="progress">
+                          <div class="progress-bar bg-success" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
+                      </div>
+                  </div>
+          
+                  <div id="myProfileContent" class="d-none">
+                    <div class="container mt-4">
+                      <div class="row">
+                          <!-- Contact Details -->
+                          <div class="col-md-8">
+                              <div class="card mb-3">
+                                  <div class="card-header">
+                                      <span><i class="fas fa-user"></i> Contact Details</span>
+                                      <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                                  </div>
+                                  <div class="card-body">
+                                      <p><strong>Name:</strong> John Doe</p>
+                                      <p><strong>Email:</strong> johndoe@example.com <span class="badge-verify">Verify</span></p>
+                                      <p><strong>Phone:</strong> 785092707 <i class="fas fa-check-circle verified-check"></i></p>
+                                      <p><strong>User Type:</strong> INDIVIDUAL</p>
+                                      <p><strong>Joined:</strong> 5 Mar 2025, 01:51 PM</p>
+                                  </div>
+                              </div>
+                  
+                              <!-- Address Details -->
+                              <div class="card mb-3">
+                                  <div class="card-header">
+                                      <span><i class="fas fa-map-marker-alt"></i> Address Details</span>
+                                      <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                                  </div>
+                                  <div class="card-body">
+                                      <p><strong>City:</strong> --</p>
+                                      <p><strong>State:</strong> --</p>
+                                      <p><strong>Country:</strong> --</p>
+                                      <p><strong>Company Name:</strong> --</p>
+                                      <p><strong>GSTIN:</strong> --</p>
+                                  </div>
+                              </div>
+                  
+                              <!-- Bank Details -->
+                              <div class="card mb-3">
+                                  <div class="card-header">
+                                      <span><i class="fas fa-university"></i> Bank Details</span>
+                                      <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                                  </div>
+                                  <div class="card-body">
+                                      <p><strong>Bank Name:</strong> --</p>
+                                      <p><strong>Account Number:</strong> --</p>
+                                      <p><strong>Branch Name:</strong> --</p>
+                                      <p><strong>IFSC:</strong> --</p>
+                                  </div>
+                              </div>
+                          </div>
+                  
+                          <!-- Right Sidebar (KYC & API Details) -->
+                          <div class="col-md-4">
+                              <!-- KYC Section -->
+                              <div class="card mb-3">
+                                  <div class="card-header">
+                                      <span><i class="fas fa-id-card"></i> KYC using Aadhaar</span>
+                                  </div>
+                                  <div class="card-body">
+                                      <p><strong>KYC Status:</strong> <span class="badge-verify">Verify</span></p>
+                                      <p><strong>Verified at:</strong> --</p>
+                                  </div>
+                              </div>
+                  
+                              <!-- API Details -->
+                              <div class="card mb-3">
+                                  <div class="card-header">
+                                      <span><i class="fas fa-key"></i> API Details</span>
+                                  </div>
+                                  <div class="card-body">
+                                      <p><strong>Private Key:</strong> <span class="text-success">XXXXXXXXXXXXXXX</span> <i class="fas fa-eye"></i></p>
+                                      <p><strong>Public Key:</strong> Tt3BhwKmKWY1LuCvNeID</p>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+                  </div>
+          
+                  <div id="changePasswordContent" class="d-none">
+                      <div class="form-card shadow-sm mt-4">
+                          <div class="card-header bg-white border-bottom">
+                              <h5><i class="fas fa-lock"></i> Change Your Password</h5>
+                          </div>
+                          <div class="card-body">
+                              <form>
+                                  <!-- Current Password -->
+                                  <div class="mb-3 password-container">
+                                      <label for="currentPassword" class="form-label">Current Password <span class="text-danger">*</span></label>
+                                      <input type="password" class="form-control" id="currentPassword" required>
+                                      <i class="fas fa-lock"></i>
+                                  </div>
+                  
+                                  <!-- New Password -->
+                                  <div class="mb-3 password-container">
+                                      <label for="newPassword" class="form-label">New Password <span class="text-danger">*</span></label>
+                                      <input type="password" class="form-control" id="newPassword" required>
+                                      <i class="fas fa-eye" onclick="togglePassword('newPassword', this)"></i>
+                                      <small class="text-muted">Password: Min 8 characters, 1 Uppercase, 1 Lowercase, 1 Number, 1 Special Character</small>
+                                  </div>
+                  
+                                  <!-- Confirm New Password -->
+                                  <div class="mb-3 password-container">
+                                      <label for="confirmPassword" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                                      <input type="password" class="form-control" id="confirmPassword" required>
+                                      <i class="fas fa-lock"></i>
+                                  </div>
+                  
+                                  <!-- Logout Checkbox -->
+                                  <div class="form-check mb-3">
+                                      <input type="checkbox" class="form-check-input" id="logoutCheckbox">
+                                      <label class="form-check-label" for="logoutCheckbox">Logout from other devices</label>
+                                  </div>
+                  
+                                  <!-- Submit Button -->
+                                  <button type="submit" class="btn btn-primary w-100">Save</button>
+                              </form>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+
+        </div>
+    </section>
+    
+    
+     
+    </div>
+  </div>
+  <!-- [ Main Content ] end -->
+  <footer class="pc-footer">
+    <div class="footer-wrapper container-fluid">
+      <div class="row">
+        <div class="col-sm my-1">
+          <p class="m-0"
+            >Shipxpeed &#9829; crafted by Team <a href="https://themeforest.net/user/codedthemes" target="_blank"></a> Distributed by <a href="https://themewagon.com/"></a></p
+          >
+        </div>
+    
+      </div>
+    </div>
+  </footer>
+  <!-- Recharge Modal -->
+  <div class="modal fade" id="rechargeModal" tabindex="-1" aria-labelledby="rechargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="rechargeModalLabel">Recharge Wallet</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <!-- Amount Input -->
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">Amount <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="amount" placeholder="Enter amount">
+                    </div>
+
+                    <!-- Quick Amount Buttons -->
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button type="button" class="btn btn-outline-primary">+1000</button>
+                        <button type="button" class="btn btn-outline-primary">+2000</button>
+                        <button type="button" class="btn btn-outline-primary">+5000</button>
+                        <button type="button" class="btn btn-outline-primary">+10000</button>
+                        <button type="button" class="btn btn-outline-primary">+20000</button>
+                    </div>
+
+                    <!-- Promo Code Input -->
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="Enter your code">
+                        <button class="btn btn-primary">Apply</button>
+                    </div>
+
+                    <!-- View Promo Codes -->
+                    <div class="mb-3">
+                        <a href="#" class="text-primary text-decoration-none" data-bs-toggle="collapse" data-bs-target="#promoCodes">
+                            View Available Promo Codes <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div id="promoCodes" class="collapse mt-2">
+                            <p>No promo codes available.</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary">Recharge</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <!-- [Page Specific JS] start -->
+  <script src="../dashboard-asset/js/plugins/apexcharts.min.js"></script>
+  <script src="../dashboard-asset/js/pages/dashboard-default.js"></script>
+  <!-- [Page Specific JS] end -->
+  <!-- Required Js -->
+  <script src="../dashboard-asset/js/plugins/popper.min.js"></script>
+  <script src="../dashboard-asset/js/plugins/simplebar.min.js"></script>
+  <script src="../dashboard-asset/js/plugins/bootstrap.min.js"></script>
+  <script src="../dashboard-asset/js/fonts/custom-font.js"></script>
+  <script src="../dashboard-asset/js/plugins/feather.min.js"></script>
+
+  <script src="../dashboard-asset/js/pcoded.js"></script>
+
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const tabs = document.querySelectorAll(".btn-light");
+        const contents = {
+            profileCompletionTab: document.getElementById("profileCompletionContent"),
+            myProfileTab: document.getElementById("myProfileContent"),
+            changePasswordTab: document.getElementById("changePasswordContent")
+        };
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", function () {
+                // Remove active border-bottom and hide all content
+                tabs.forEach(btn => btn.classList.remove("border-primary", "active"));
+                Object.values(contents).forEach(content => content.classList.add("d-none"));
+
+                // Set active class and show the corresponding content
+                this.classList.add("border-primary", "active");
+                contents[this.id].classList.remove("d-none");
+            });
+        });
+    });
+</script>
+  
+  
+  <script>layout_change('light');
+    $('input[name="dates"]').daterangepicker();
+  </script>
+  
+  
+  
+  
+  <script>change_box_container('false');</script>
+  
+  
+  
+  <script>layout_rtl_change('false');</script>
+  
+  
+  <script>preset_change("preset-1");</script>
+  
+  
+  <script>font_change("Public-Sans");</script>
+  
+    
+
+</body>
+<!-- [Body] end -->
+
+
+<!-- Mirrored from themewagon.github.io/Mantis-Bootstrap/dashboard/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 12 Mar 2025 08:14:12 GMT -->
+</html>

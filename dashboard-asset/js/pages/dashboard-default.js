@@ -230,3 +230,60 @@ function floatchart() {
     chart.render();
   })();
 }
+
+$(document).ready(function () {
+  $('#daterange').daterangepicker({
+      autoUpdateInput: false,
+      locale: {
+          cancelLabel: 'Clear'
+      }
+  });
+
+  $('#daterange').on('apply.daterangepicker', function (ev, picker) {
+      $(this).val(picker.startDate.format('YYYY-MM-DD') + ' - ' + picker.endDate.format('YYYY-MM-DD'));
+  });
+
+  $('#daterange').on('cancel.daterangepicker', function (ev, picker) {
+      $(this).val('');
+  });
+});
+
+
+
+document.querySelectorAll(".status-toggle").forEach(toggle => {
+  toggle.addEventListener("change", function () {
+    let status = this.checked ? "Enabled" : "Disabled";
+    alert("Status changed to: " + status);
+  });
+});
+
+function openSidebar() {
+  document.querySelector(".right-sidebar").classList.add("active");
+  document.querySelector(".sidebar-overlay").style.display = "block";
+}
+
+function closeSidebar() {
+  document.querySelector(".right-sidebar").classList.remove("active");
+  document.querySelector(".sidebar-overlay").style.display = "none";
+}
+
+function toggleCanvas() {
+  let canvas = document.getElementById("rightCanvas");
+
+  // Only toggle the canvas if the screen width is 1165px or less
+  if (window.innerWidth <= 1165) {
+      canvas.classList.toggle("active");
+  }
+}
+
+// Automatically remove the entire 'right-canvas' element when screen width is more than 1165px
+window.addEventListener("resize", function () {
+  let canvas = document.getElementById("rightCanvas");
+
+  if (window.innerWidth > 1165) {
+      canvas.remove(); // Remove the element from the DOM
+  }
+});
+
+
+

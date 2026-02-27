@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- [Head] start -->
+
+
+<!-- Mirrored from themewagon.github.io/Mantis-Bootstrap/dashboard/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 12 Mar 2025 08:14:08 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <title>Shipxpeed dashboard</title>
+  <!-- [Meta] -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Mantis is made using Bootstrap 5 design framework. Download the free admin template & use it for your project.">
+  <meta name="keywords" content="Mantis, Dashboard UI Kit, Bootstrap 5, Admin Template, Admin Dashboard, CRM, CMS, Bootstrap Admin Template">
+  <meta name="author" content="CodedThemes">
+
+   <!-- [Favicon] icon -->
+   <link rel="icon" href="/dashboard-asset/images/minilogo.png" type="image/x-icon"> <!-- [Google Font] Family -->
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" id="main-font-link">
+   <!-- [Tabler Icons] https://tablericons.com -->
+   <link rel="stylesheet" href="../dashboard-asset/fonts/tabler-icons.min.css" >
+   <!-- [Feather Icons] https://feathericons.com -->
+   <link rel="stylesheet" href="../dashboard-asset/fonts/feather.css" >
+   <!-- [Font Awesome Icons] https://fontawesome.com/icons -->
+   <link rel="stylesheet" href="../dashboard-asset/fonts/fontawesome.css" >
+   <!-- [Material Icons] https://fonts.google.com/icons -->
+   <link rel="stylesheet" href="../dashboard-asset/fonts/material.css" >
+   
+   <link rel="stylesheet" href="../dashboard-asset/css/style.css" id="main-style-link" >
+   <link rel="stylesheet" href="../dashboard-asset/css/style-preset.css" >
+   <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+   <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+
+</head>
+<!-- [Head] end -->
+<!-- [Body] Start -->
+<style>
+  .tbl-card {
+    min-height: 400px; /* Ensuring both cards have the same height */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers the content */
+  }
+
+  .table-responsive {
+    flex-grow: 1;
+  }
+
+  .no-data {
+    text-align: center;
+    font-size: 18px;
+    color: #777;
+    padding: 50px 0;
+  }
+
+  .shipment-status {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+  }
+
+  .badge {
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 20px;
+    font-weight: bold;
+  }
+
+  .badge-delivered {
+    background-color: #28a745;
+    color: white;
+  }
+
+  .badge-rto {
+    background-color: #dc3545;
+    color: white;
+  }
+
+  .badge-ndr {
+    background-color: #ffc107;
+    color: black;
+  }
+</style>
+<body data-pc-preset="preset-1" data-pc-direction="ltr" data-pc-theme="light">
+  <!-- [ Pre-loader ] start -->
+<div class="loader-bg">
+  <div class="loader-track">
+    <div class="loader-fill"></div>
+  </div>
+</div>
+<!-- [ Pre-loader ] End -->
+ <!-- [ Sidebar Menu ] start -->
+<nav class="pc-sidebar">
+  <div class="navbar-wrapper ">
+    <div class="m-header">
+      <a href="index.html" class="b-brand text-primary">
+        <!-- ========   Change your logo from here   ============ -->
+        <img src="../dashboard-asset//images/newlogo1.PNG" >
+      </a>
+    </div>
+    <div class="sidebar border">
+      <ul class="nav flex-column sidebar-menu p-3">
+        <!-- Dashboard -->
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link active d-flex justify-content-between">
+            <span><i class="ti ti-dashboard"></i><span class="ms-2">Dashboard</span></span>
+          </a>
+        </li>
+    
+        <!-- Orders -->
+        <li class="nav-item">
+          <a href="orders.html" class="nav-link d-flex justify-content-between">
+            <span><i class="ti ti-shopping-cart"></i><span class="ms-2">Orders</span></span>
+          </a>
+        </li>
+    
+        <!-- NDR -->
+        <li class="nav-item">
+          <a href="ndr.html" class="nav-link d-flex justify-content-between">
+            <span><i class="ti ti-alert-circle"></i><span class="ms-2">NDR</span></span>
+          </a>
+        </li>
+    
+        <!-- Billings (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#billingMenu" role="button">
+            <span><i class="ti ti-wallet"></i><span class="ms-2">Billings</span></span>
+            <i class="ti ti-chevron-down"></i>
+          </a>
+          <div class="collapse" id="billingMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="Passbook.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Passbook</span></a></li>
+              <li><a href="cod-remittance.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">COD Remittance</span></a></li>
+              <li><a href="shipping-charges.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Shipping Charges</span></a></li>
+              <li><a href="all-recharges.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">All Recharges</span></a></li>
+              <li><a href="invoice.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Invoices</span></a></li>
+              <li><a href="credit-receipts.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Credit Receipts</span></a></li>
+            </ul>
+          </div>
+        </li>
+    
+        <!-- Tools (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#toolsMenu" role="button">
+            <span><i class="ti ti-settings"></i><span class="ms-2">Tools</span></span>
+            <i class="ti ti-chevron-down"></i>
+          </a>
+          <div class="collapse" id="toolsMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="rate-calculator.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Rate Calculator</span></a></li>
+              <li><a href="shipment-pricelist.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Shipment Price List</span></a></li>
+              <li><a href="activity-logs.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Activity Logs</span></a></li>
+              <li><a href="courier-manage.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Courier Manage</span></a></li>
+              <li><a href="report-download.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Report Download</span></a></li>
+              <li><a href="track-order.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Track Order</span></a></li>
+              <li><a href="weight-discrepancy.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Weight Discrepancy</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="warehouse.html" class="nav-link d-flex justify-content-between">
+            <span><i class="ti ti-building-warehouse"></i><span class="ms-2">Warehouse</span></span>
+          </a>
+        </li>
+    
+    
+        <!-- Reports (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#reportsMenu" role="button">
+            <span><i class="ti ti-file-report"></i><span class="ms-2">Reports</span></span>
+            <i class="ti ti-chevron-down"></i>
+          </a>
+          <div class="collapse" id="reportsMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="shipment-reports.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Shipment Reports</span></a></li>
+              <li><a href="orders-reports.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Orders Reports</span></a></li>
+              <li><a href="ndr-reports.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">NDR Reports</span></a></li>
+            </ul>
+          </div>
+        </li>
+    
+        <!-- Others (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#othersMenu" role="button">
+            <span><i class="ti ti-dots-circle-horizontal"></i><span class="ms-2">Others</span></span>
+            <i class="ti ti-chevron-down"></i>
+          </a>
+          <div class="collapse" id="othersMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="order-channels.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Order Channels</span></a></li>
+              <li><a href="customers.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Customers</span></a></li>
+              <li><a href="products.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Products</span></a></li>
+              <li><a href="products-hsn.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Product HSN</span></a></li>
+              <li><a href="order-tags.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Order Tags</span></a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+    
+
+  </div>
+</nav>
+<!-- [ Sidebar Menu ] end --> <!-- [ Header Topbar ] start -->
+<header class="pc-header">
+  <div class="header-wrapper "> <!-- [Mobile Media Block] start -->
+<div class="me-auto pc-mob-drp ">
+  <ul class="list-unstyled">
+    <!-- ======= Menu collapse Icon ===== -->
+    <li class="pc-h-item pc-sidebar-collapse">
+      <a href="#" class="pc-head-link ms-0" id="sidebar-hide">
+        <i class="ti ti-menu-2"></i>
+      </a>
+    </li>
+    <li class="pc-h-item pc-sidebar-popup">
+      <a href="#" class="pc-head-link ms-0" id="mobile-collapse">
+        <i class="ti ti-menu-2"></i>
+      </a>
+    </li>
+    <li class="dropdown pc-h-item d-inline-flex d-md-none">
+      <a
+        class="pc-head-link dropdown-toggle arrow-none m-0"
+        data-bs-toggle="dropdown"
+        href="#"
+        role="button"
+        aria-haspopup="false"
+        aria-expanded="false"
+      >
+        <i class="ti ti-search"></i>
+      </a>
+      <div class="dropdown-menu pc-h-dropdown drp-search">
+        <form class="px-3">
+          <div class="form-group mb-0 d-flex align-items-center">
+            <i data-feather="search"></i>
+            <input type="search" class="form-control border-0 shadow-none" placeholder="Search here. . .">
+          </div>
+        </form>
+      </div>
+    </li>
+    <li class="pc-h-item d-none d-md-inline-flex">
+      <form class="header-search">
+        <i data-feather="search" class="icon-search"></i>
+        <input type="search" class="form-control" placeholder="Search here. . .">
+      </form>
+    </li>
+  </ul>
+</div>
+<!-- [Mobile Media Block end] -->
+<div class="  d-flex align-items-center">
+   <div class="progress-container">
+    <a class="progress-circle" href="profile.html">
+      25%
+    </a>
+  </div>
+  <div class="header-button-section">
+    <!-- Left Side: Wallet Icon & Balance -->
+    <a href="Passbook.html" class="text-dark">
+      <i class="fas fa-wallet me-2 ms-2"></i> 
+      <span>0 Rupees</span>
+    </a>
+
+    <!-- Right Side: Recharge Button -->
+    <button class="recharge" data-bs-toggle="modal" data-bs-target="#rechargeModal">
+      <i class="fas fa-plus-circle me-2"></i> Recharge
+    </button>
+  </div>
+
+  <div class="menu-icon" data-bs-toggle="offcanvas" data-bs-target="#rightCanvas">
+    ⋮⋮⋮
+</div>  
+<div class="offcanvas offcanvas-end" tabindex="-1" id="rightCanvas">
+  <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Right Sidebar</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+
+      <!-- Progress Circle -->
+      <div class="canvas-progress-container">
+          <a class="canvas-progress-circle" href="profile.html">
+              25%
+          </a>
+      </div>
+
+      <!-- Header Button Section -->
+      <div class="canvas-header-section mt-3 border">
+          <!-- Left Side: Wallet Icon & Balance -->
+          <a href="Passbook.html" class="text-dark text-decoration-none d-flex align-items-center">
+              <i class="fas fa-wallet me-2"></i> 
+              <span>0 Rupees</span>
+          </a>
+
+          <!-- Right Side: Recharge Button -->
+          <button class="canvas-recharge-btn d-flex  rounded" data-bs-toggle="modal" data-bs-target="#rechargeModal">
+              <i class="fas fa-plus-circle"></i> Recharge
+          </button>
+      </div>
+
+      <!-- Quick Actions Dropdown -->
+      <div class="dropdown mt-3">
+          <button class=" quickdropdown dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+              Quick Actions
+          </button>
+          <ul class="dropdown-menu w-100">
+              <li>
+                  <a class="dropdown-item" href="rate-calculator.html" >
+                      <i class="fas fa-plus-circle me-2"></i> Rate calculator
+                  </a>
+              </li>
+              <li>
+                  <a class="dropdown-item" href="tickets.html">
+                      <i class="fas fa-ticket-alt me-2"></i> Ticket
+                  </a>
+              </li>
+              <li>
+                  <a class="dropdown-item" href="add-order.html">
+                      <i class="fas fa-book me-2"></i> Add Order 
+                  </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="track-order.html">
+                    <i class="fas fa-book me-2"></i> Track Order 
+                </a>
+            </li>
+          </ul>
+      </div>
+
+  </div>
+</div>
+<button class="export-btn-ticket" onclick="window.location.href='tickets.html'">Tickets</button>
+  <ul class="">
+
+
+    <li class="dropdown pc-h-item quickaction">
+      <a
+      class="dropdown-toggle   arrow-none me-0 export-btn"
+      data-bs-toggle="dropdown"
+      href="#"
+      role="button"
+      aria-haspopup="false"
+      aria-expanded="false"
+    >
+      <i class="fas fa-bolt me-2"></i> <!-- Icon before text -->
+      Quick Action
+      <i class="fas fa-chevron-down ms-2"></i> <!-- Icon after text -->
+    </a>
+    <div class="dropdown-menu dropdown-notification dropdown-menu-end pc-h-dropdown">
+      <!-- Rate Calculator -->
+      <a href="rate-calculator.html" class="d-flex align-items-center text-decoration-none text-dark mb-2 p-2 border-bottom">
+          <i class="fas fa-calculator me-3 text-primary fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Rate Calculator</h6>
+              <p class="text-muted m-0 small">Calculate your shipping rate</p>
+          </div>
+      </a>
+  
+      <!-- Tickets -->
+      <a href="tickets.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-ticket-alt me-3 text-danger fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Tickets</h6>
+              <p class="text-muted m-0 small">Raise a ticket</p>
+          </div>
+      </a>
+  
+      <!-- Quick Add Order -->
+      <a href="quick-add-order.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-plus-square me-3 text-success fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Quick Add Order</h6>
+              <p class="text-muted m-0 small">Add a new quick order</p>
+          </div>
+      </a>
+  
+      <!-- Add Order -->
+      <a href="add-order.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-box me-3 text-warning fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Add Order</h6>
+              <p class="text-muted m-0 small">Add a new order</p>
+          </div>
+      </a>
+  
+      <!-- Track Order -->
+      <a href="track-order.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-shipping-fast me-3 text-info fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Track Order</h6>
+              <p class="text-muted m-0 small">Track current status of your order</p>
+          </div>
+      </a>
+  
+      <!-- View All Link -->
+      <div class="text-center  pt-2">
+          <a href="all-orders.html" class="text-primary fw-bold">View all</a>
+      </div>
+  </div>
+  
+  
+    </li>
+    <li class="dropdown pc-h-item">
+      <a
+        class="pc-head-link dropdown-toggle arrow-none me-0"
+        data-bs-toggle="dropdown"
+        href="#"
+        role="button"
+        aria-haspopup="false"
+        aria-expanded="false"
+      >
+        <i class="ti ti-mail"></i>
+      </a>
+      <div class="dropdown-menu dropdown-notification dropdown-menu-end pc-h-dropdown">
+        <div class="dropdown-header d-flex align-items-center justify-content-between">
+          <h5 class="m-0">Message</h5>
+          <a href="#!" class="pc-head-link bg-transparent"><i class="ti ti-x text-danger"></i></a>
+        </div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-header px-0 text-wrap header-notification-scroll position-relative" style="max-height: calc(100vh - 215px)">
+          <div class="list-group list-group-flush w-100">
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../dashboard-asset/images/user/avatar-2.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">3:00 AM</span>
+                  <p class="text-body mb-1">It's <b>Cristina danny's</b> birthday today.</p>
+                  <span class="text-muted">2 min ago</span>
+                </div>
+              </div>
+            </a>
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../dashboard-asset/images/user/avatar-1.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">6:00 PM</span>
+                  <p class="text-body mb-1"><b>Aida Burg</b> commented your post.</p>
+                  <span class="text-muted">5 August</span>
+                </div>
+              </div>
+            </a>
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../dashboard-asset/images/user/avatar-3.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">2:45 PM</span>
+                  <p class="text-body mb-1"><b>There was a failure to your setup.</b></p>
+                  <span class="text-muted">7 hours ago</span>
+                </div>
+              </div>
+            </a>
+            <a class="list-group-item list-group-item-action">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <img src="../dashboard-asset/images/user/avatar-4.jpg" alt="user-image" class="user-avtar">
+                </div>
+                <div class="flex-grow-1 ms-1">
+                  <span class="float-end text-muted">9:10 PM</span>
+                  <p class="text-body mb-1"><b>Cristina Danny </b> invited to join <b> Meeting.</b></p>
+                  <span class="text-muted">Daily scrum meeting time</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <div class="text-center py-2">
+          <a href="#!" class="link-primary">View all</a>
+        </div>
+      </div>
+    </li>
+    <li class="dropdown pc-h-item header-user-profile">
+      <a
+        class="pc-head-link dropdown-toggle arrow-none me-0"
+        data-bs-toggle="dropdown"
+        href="#"
+        role="button"
+        aria-haspopup="false"
+        data-bs-auto-close="outside"
+        aria-expanded="false"
+      >
+        <img src="../dashboard-asset/images/user/avatar-2.jpg" alt="user-image" class="user-avtar">
+        <span>Stebin Ben</span>
+      </a>
+      <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
+        <div class="dropdown-header">
+          <div class="d-flex mb-1">
+            <div class="flex-shrink-0">
+              <img src="../dashboard-asset/images/user/avatar-2.jpg" alt="user-image" class="user-avtar wid-35">
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <h6 class="mb-1">Stebin Ben</h6>
+              <span>UI/UX Designer</span>
+            </div>
+            <a href="#!" class="pc-head-link bg-transparent"><i class="ti ti-power text-danger"></i></a>
+          </div>
+        </div>
+        <ul class="nav drp-tabs nav-fill nav-tabs" id="mydrpTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="drp-t1"
+              data-bs-toggle="tab"
+              data-bs-target="#drp-tab-1"
+              type="button"
+              role="tab"
+              aria-controls="drp-tab-1"
+              aria-selected="true"
+              ><i class="ti ti-user"></i> Profile</button
+            >
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="drp-t2"
+              data-bs-toggle="tab"
+              data-bs-target="#drp-tab-2"
+              type="button"
+              role="tab"
+              aria-controls="drp-tab-2"
+              aria-selected="false"
+              ><i class="ti ti-settings"></i> Setting</button
+            >
+          </li>
+        </ul>
+        <div class="tab-content" id="mysrpTabContent">
+          <div class="tab-pane fade show active" id="drp-tab-1" role="tabpanel" aria-labelledby="drp-t1" tabindex="0">
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-edit-circle"></i>
+              <span>Edit Profile</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-user"></i>
+              <span>View Profile</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-clipboard-list"></i>
+              <span>Social Profile</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-wallet"></i>
+              <span>Billing</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-power"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+          <div class="tab-pane fade" id="drp-tab-2" role="tabpanel" aria-labelledby="drp-t2" tabindex="0">
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-help"></i>
+              <span>Support</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-user"></i>
+              <span>Account Settings</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-lock"></i>
+              <span>Privacy Center</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-messages"></i>
+              <span>Feedback</span>
+            </a>
+            <a href="#!" class="dropdown-item">
+              <i class="ti ti-list"></i>
+              <span>History</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+ </div>
+ 
+</header>
+
+
+
+  <!-- [ Main Content ] start -->
+  <div class="pc-container">
+    <div class="pc-content">
+    
+      <div class="row">
+        <div class="col-md-6 col-xl-3">
+          <div class="card text-center dashboard-card border-primary bg-light text-primary">
+            <div class="card-body">
+              <h6 class="text-nowrap">Open</h6>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-xl-3">
+          <div class="card text-center dashboard-card border-success bg-light text-success">
+            <div class="card-body">
+              <h6 class="text-nowrap">Resolved</h6>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-xl-3">
+          <div class="card text-center dashboard-card border-danger bg-light text-danger">
+            <div class="card-body">
+              <h6 class="text-nowrap">Closed</h6>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-xl-3">
+          <div class="card text-center dashboard-card border-dark bg-light text-dark">
+            <div class="card-body">
+              <h6 class="text-nowrap">All</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class=" mt-4">
+        <div class="bg-white rounded shadow-sm p-3">
+            
+      <!-- Top Bar -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+          
+        <!-- Left: Filter Icon & Date Input -->
+        <div class="d-flex align-items-center gap-2">
+            <i class="fas fa-filter filter-icon" data-bs-toggle="offcanvas" href="#offcanvasExample"></i>
+            <input type="text" id="daterange" class="form-control date-input" placeholder="Select Date Range">
+        </div>
+      
+        <!-- Right: Icons (Settings, Refresh, Download, Width Setting) -->
+        <div class="d-flex align-items-center gap-3">
+            <!-- Refresh Icon -->
+      
+            <!-- Download Icon -->
+            <button class="export-btn"> Raise tickets </button>
+      
+            <i class="fas fa-sync-alt refresh-icon" title="Refresh"></i>
+
+      
+            <!-- Settings Dropdown -->
+            <div class="dropdown">
+                <i class="fas fa-cog settings-icon" data-bs-toggle="dropdown"></i>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#">Profile Settings</a></li>
+                    <li><a class="dropdown-item" href="#">Table Preferences</a></li>
+                    <li><a class="dropdown-item" href="#">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+      </div>
+      
+      
+            <!-- Offcanvas Sidebar (Filters) -->
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title">Filters</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <p>Use filters to refine your results.</p>
+                    <button class="btn btn-secondary dropdown-toggle w-100" data-bs-toggle="dropdown">Select Option</button>
+                    <ul class="dropdown-menu w-100">
+                        <li><a class="dropdown-item" href="#">Option 1</a></li>
+                        <li><a class="dropdown-item" href="#">Option 2</a></li>
+                        <li><a class="dropdown-item" href="#">Option 3</a></li>
+                    </ul>
+                </div>
+            </div>
+      
+            <!-- Responsive Table -->
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover text-center">
+                  <thead class="table-dark">
+                      <tr>
+                          <th>Ticket ID</th>
+                          <th>Category / Message</th>
+                          <th>Order Details</th>
+                          <th>Status</th>
+                          <th>Created At</th>
+                          <th>Updated At</th>
+                          <th>Action</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr>
+                          <td>#T12345</td>
+                          <td>Delivery Delay</td>
+                          <td>#123456 - iPhone 14 Cover</td>
+                          <td><span class="badge bg-warning text-dark">Pending</span></td>
+                          <td>2025-03-18</td>
+                          <td>2025-03-19</td>
+                          <td><button class="btn btn-primary btn-sm">View</button></td>
+                      </tr>
+                      <tr>
+                          <td>#T67890</td>
+                          <td>Damaged Product</td>
+                          <td>#654321 - Samsung S22 Cover</td>
+                          <td><span class="badge bg-danger">Rejected</span></td>
+                          <td>2025-03-17</td>
+                          <td>2025-03-18</td>
+                          <td><button class="btn btn-primary btn-sm">View</button></td>
+                      </tr>
+                      <tr>
+                          <td>#T11223</td>
+                          <td>Refund Request</td>
+                          <td>#789012 - Google Pixel 7 Case</td>
+                          <td><span class="badge bg-success">Resolved</span></td>
+                          <td>2025-03-16</td>
+                          <td>2025-03-17</td>
+                          <td><button class="btn btn-primary btn-sm">View</button></td>
+                      </tr>
+                  </tbody>
+              </table>
+          </div>
+          
+      
+            <!-- Pagination -->
+            <nav class="d-flex justify-content-end mt-3">
+                <ul class="pagination">
+                    <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                </ul>
+            </nav>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  <!-- [ Main Content ] end -->
+  <footer class="pc-footer">
+    <div class="footer-wrapper container-fluid">
+      <div class="row">
+        <div class="col-sm my-1">
+          <p class="m-0"
+            >Shipxpeed &#9829; crafted by Team <a href="https://themeforest.net/user/codedthemes" target="_blank"></a> Distributed by <a href="https://themewagon.com/"></a></p
+          >
+        </div>
+    
+      </div>
+    </div>
+  </footer>
+  <!-- Recharge Modal -->
+  <div class="modal fade" id="rechargeModal" tabindex="-1" aria-labelledby="rechargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="rechargeModalLabel">Recharge Wallet</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <label for="amount" class="form-label">Enter Amount:</label>
+            <input type="number" class="form-control" id="amount" placeholder="Enter recharge amount">
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-success">Proceed</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- [Page Specific JS] start -->
+  <script src="../dashboard-asset/js/plugins/apexcharts.min.js"></script>
+  <script src="../dashboard-asset/js/pages/dashboard-default.js"></script>
+  <!-- [Page Specific JS] end -->
+  <!-- Required Js -->
+  <script src="../dashboard-asset/js/plugins/popper.min.js"></script>
+  <script src="../dashboard-asset/js/plugins/simplebar.min.js"></script>
+  <script src="../dashboard-asset/js/plugins/bootstrap.min.js"></script>
+  <script src="../dashboard-asset/js/fonts/custom-font.js"></script>
+  <script src="../dashboard-asset/js/plugins/feather.min.js"></script>
+
+  <script src="../dashboard-asset/js/pcoded.js"></script>
+
+  
+  
+  
+  
+  <script>layout_change('light');
+    $('input[name="dates"]').daterangepicker();
+  </script>
+  
+  
+  
+  
+  <script>change_box_container('false');</script>
+  
+  
+  
+  <script>layout_rtl_change('false');</script>
+  
+  
+  <script>preset_change("preset-1");</script>
+  
+  
+  <script>font_change("Public-Sans");</script>
+  
+    
+
+</body>
+<!-- [Body] end -->
+
+
+<!-- Mirrored from themewagon.github.io/Mantis-Bootstrap/dashboard/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 12 Mar 2025 08:14:12 GMT -->
+</html>

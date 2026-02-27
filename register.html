@@ -1,157 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shipxpeed - Register</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>Shipxpeed - Register</title>
 
-    <link href="assets/img/minilogo.png" rel="icon">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link href="assets/img/minilogo.png" rel="icon">
+  <link href="assets/img/minilogo.png" rel="apple-touch-icon">  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        html, body {
-            height: 100%;
-            font-family: Arial, sans-serif;
-            color: #4a4a4a; /* Gray-600 text color */
-        }
-        .container-fluid {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-        }
-        .row {
-            width: 100%;
-            height: 100vh;
-            display: flex;
-            margin: 0;
-        }
-        .left-section {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #124265, #12426594, #12426552, #12426521);
-            text-align: center;
-            padding: 50px;
-        }
-        .left-section p {
-            font-size: 1.2rem;
-            color: #6c757d;
-            max-width: 400px;
-        }
-        .right-section {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            position: relative;
-            overflow-y: auto;     
-            padding-top: 100px;
-        }
-        .register-form {
-            width: 100%;
-            padding: 70px;
-            background: white;
-            overflow: auto;
-            color: #4a4a4a; /* Gray-600 text color */
-        }
-        .form-control {
-            background: white;
-            border: 1px solid rgba(0, 0, 0, 0.3);
-            color: #4a4a4a; /* Gray-600 */
-        }
-        .form-control::placeholder {
-            color: rgba(0, 0, 0, 0.5);
-        }
-        .form-control:focus {
-            box-shadow: none;
-            border-color: rgba(0, 0, 0, 0.6);
-        }
-        label{
-            color: #4a4a4a; /* Gray-600 */
-            font-weight: semibold;
-            font-size: 13px;
-        }
-        .btn-dark {
-            background: black;
-            color: white;
-            font-weight: bold;
-        }
-        .btn-dark:hover {
-            background: rgba(0, 0, 0, 0.8);
-        }
-        .form-group input::placeholder {
-          font-size: 13px;
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: #59aeeb;
+    }
 
-        }
-        .form-control, option{
-          font-size: 13px;
+    .row.g-0.min-vh-100 {
+      height: 100vh;
+    }
 
-        }
-    </style>
+    .left-section {
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .left-section p {
+      font-size: 1.1rem;
+      margin-top: 20px;
+      max-width: 400px;
+    }
+
+    .mockup-image {
+      width: 100%;
+      max-width: 450px;
+      margin-top: 30px;
+      border-radius: 10px;
+    }
+
+    .right-section {
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      flex-direction: column;
+    }
+
+    .register-form {
+      width: 100%;
+      max-width: 500px;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      border: 1px solid #ccc;
+    }
+
+    .form-control {
+      height: 45px;
+      font-size: 14px;
+    }
+
+    .form-control:focus {
+      box-shadow: none;
+      border-color: #333;
+    }
+
+    .btn-dark {
+      background-color: #000;
+      color: white;
+      font-weight: bold;
+      border: none;
+    }
+
+    .btn-dark:hover {
+      background-color: #222;
+    }
+
+    @media (max-width: 768px) {
+      .left-section {
+        display: none !important;
+      }
+
+      .mockup-image {
+        display: none;
+      }
+
+      .mobile-header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .mobile-header img {
+        max-width: 160px;
+        margin-bottom: 10px;
+      }
+
+      .right-section {
+        padding: 30px 20px;
+      }
+
+      .register-form {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        padding: 25px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div>
+    <div class="row g-0 min-vh-100">
+      <!-- Left Section -->
+      <div class="col-md-6 left-section">
+        <div>
+          <img src="./assets/img/newlogo-bg.png" alt="Shipxpeed Logo" style="max-width: 180px;" class="mb-3">
+          <p>Fast and reliable shipping solutions for your business. Experience seamless logistics with Shipxpeed.</p>
+          <img src="./assets/img/loginmockup.png" alt="Shipping Mockup" class="mockup-image">
+        </div>
+      </div>
 
-  <div class="container-fluid">
-    <div class="row no-gutters shadow-lg">
-        <div class="col-md-6 left-section">
+      <!-- Right Section -->
+      <div class="col-md-6 right-section">
+        <!-- Mobile Header -->
+        <div class="mobile-header d-md-none">
           <img src="./assets/img/newlogo-bg.png" alt="Shipxpeed Logo">
           <p>Fast and reliable shipping solutions for your business. Experience seamless logistics with Shipxpeed.</p>
+          
         </div>
 
-        <div class="col-md-6 right-section">
-          <div class="register-form">
-              <h3 class=" ">Register to Shipxpeed</h3>
-              <p class="mb-4">Register to start using Shipmozo</p>
-              <form>
-                  <div class="form-group pb-2">
-                      <label>User Type</label>
-                      <select class="form-control">
-                          <option>Individual</option>
-                          <option>Business</option>
-                      </select>
-                  </div>
-                  <div class="form-group pb-2">
-                      <label>Name</label>
-                      <input type="text" placeholder="Enter your name" class="form-control">
-                  </div>
-                  <div class="form-group pb-2">
-                      <label>Email</label>
-                      <input type="email" placeholder="Enter your email" class="form-control">
-                  </div>
-                  <div class="form-group pb-2">
-                      <label>Phone Number</label>
-                      <input type="text" placeholder="Enter your phone number" class="form-control">
-                  </div>
-                  <div class="form-group pb-2">
-                      <label>Password</label>
-                      <input type="password" placeholder="Enter your password" class="form-control">
-                  </div>
-                  <div class="form-group pb-2">
-                      <label>Confirm Password</label>
-                      <input type="password" placeholder="Confirm your password" class="form-control">
-                  </div>
-                  <div class="form-group pb-2">
-                      <input type="checkbox" id="terms" required>
-                      <label for="terms">I agree to the <a href="#">terms and conditions</a></label>
-                  </div>
-                  <button type="submit" class="btn btn-dark w-100 mt-3">Register</button>
-              </form>
-              <div class="pt-3 text-center">
-                 Already have an account? <a href="/login.html">Login</a>
-              </div>
+        <!-- Register Form -->
+        <div class="register-form">
+          <!-- Desktop Header -->
+          <div class="  mb-4">
+            <h3>Register to Shipxpeed</h3>
+            <p class="text-muted">Create an account to start shipping smarter.</p>
           </div>
+
+          <form>
+            <div class="mb-3">
+              <label for="userType" class="form-label">User Type</label>
+              <select class="form-control" id="userType">
+                <option value="">Select</option>
+                <option>Individual</option>
+                <option>Business</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="name" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="name" placeholder="Enter your full name">
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter your email">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="text" class="form-control" id="phone" placeholder="Enter your phone number">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" placeholder="Enter your password">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password">
+              </div>
+            </div>
+
+            
+
+            <div class="form-check mb-3">
+              <input type="checkbox" class="form-check-input" id="terms">
+              <label class="form-check-label" for="terms">
+                I agree to the <a href="terms&condition.html">terms and conditions</a> & <a href="privacy&policy.html">privacy&policy</a>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100">Register</button>
+          </form>
+
+          <div class="pt-3 text-center" style="font-size: 14px;">
+            Already have an account? <a href="/login.html">Login</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

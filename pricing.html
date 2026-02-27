@@ -14,7 +14,7 @@
 
   <!-- Favicons -->
   <link href="assets/img/minilogo.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="assets/img/minilogo.png" rel="apple-touch-icon">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/" rel="preconnect">
@@ -41,48 +41,129 @@
 </head>
 
 <body class="index-page">
+  <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+      <div class="modal-content border-0 overflow-hidden">
+        <div class="row g-0">
+          
+          <!-- Left Side - Image (3/4 height) + Content (1/4) -->
+          <div class="col-lg-6 d-none d-lg-flex flex-column" style="background-color: #555B61;">
+            <!-- Content Section (50%) -->
+            <div class="h-50 p-4 text-white d-flex flex-column justify-content-center">
+                <h3 class="h4 fw-bold mb-3">Fast & Reliable Global Shipping</h3>
+                <div class="d-flex align-items-center mb-2">
+                    <span class="badge bg-primary me-2">WORLDWIDE</span>
+                    <small class="text-white-50">Delivering to 230+ countries</small>
+                </div>
+                <div class="d-flex align-items-center mb-2">
+                    <i class="fas fa-truck text-success me-2"></i>
+                    <small>Express delivery options available</small>
+                </div>
+                <div class="d-flex align-items-center mb-2">
+                    <i class="fas fa-shield-alt text-warning me-2"></i>
+                    <small>Secure & insured shipments</small>
+                </div>
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    <small>Seamless customs clearance</small>
+                </div>
+            </div>
+        
+            <!-- Image Section (50%) -->
+            <div class="h-50 d-flex align-items-center p-4">
+                <img src="./assets/img/modalimage2.png" alt="Global Shipping" class="img-fluid rounded w-100 object-fit-cover">
+            </div>
+        </div>
+        
+          
+          <!-- Right Side - Compact Form -->
+          <div class="col-lg-6">
+            <div class="p-4 p-md-5 h-100 d-flex flex-column">
+              <!-- Modal Header -->
+              <div class="modal-header border-0 px-0 pt-0">
+                <h3 class="modal-title fw-bold fs-3 text-dark mb-1">Claim Your Discount</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <p class="text-muted mb-4">Complete this form to unlock special pricing</p>
 
-  <header id="header" class="header d-flex align-items-center sticky-top">
+              <div class="modal-body">
+                <form>
+                  <label for="name">Name</label>
+                  <input type="text" id="name" placeholder="Enter Name" class="form-control mb-3"> 
+      
+                  <label for="email">Email</label>
+                  <input type="email" id="email" placeholder="Enter Email" class="form-control mb-3">
+      
+                  <label for="phone">Phone</label>
+                  <input type="tel" id="phone" placeholder="Enter Phone" class="form-control mb-3">
+      
+                  <label for="requirements">You Are Here For</label>
+                  <select id="requirements" class="form-control mb-3">
+                    <option selected disabled>Choose Your Requirements</option>
+                    <option value="ship">Ship Orders</option>
+                    <option value="tracking">Tracking</option>
+                  </select>
+                  
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-dark">Submit</button>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  <header id="header"  class="header d-flex align-items-center sticky-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
-
+  
       <a href="index.html" class="logo d-flex align-items-center me-auto">
         <!-- Uncomment the line below if you also wish to use an image logo -->
         <!-- <img src="assets/img/logo.png" alt=""> -->
         <img src="./assets/img/newlogo.PNG" alt="">
       </a>
-
+  
       <nav id="navmenu" class="navmenu">
         <ul>
-      
           <li class="dropdown"><a href="#"><span>Features</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="#">NDR Follow-Ups</a></li>
-           
+              <li><a href="/ndr-follow-ups.html">NDR Follow-Ups</a></li>
+              <li><a href="/ltl-shipments.html">B2B LTL Shipments</a></li>
+              <li><a href="/hyperlocal.html">Hyperlocal</a></li>
+
             </ul>
           </li>
           <li class="dropdown"><a href="#"><span>Company</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
               <li><a href="/about.html">About Us</a></li>
-              
-              <li><a href="#">Contact Us</a></li>
-              <li><a href="#">Contact Us</a></li>
-              <li><a href="#">Life@Shipxpeed</a></li>
-
+              <li><a href="/contact.html">Contact Us</a></li>
+              <li><a href="/life-at-shipxpeed.html">Life@Shipxpeed</a></li>
             </ul>
           </li>
-          <li><a href="#contact">B2B LTL Shipments</a></li>
+          <li><a href="/rate-calculator.html">Rate Calculator</a></li>
+  
+          <!-- Buttons for mobile menu -->
+          <li class="d-block d-xl-none"><a href="/pricing.html">Pricing</a></li>
+          <li class="d-block d-xl-none"><a href="/login.html">Login/Register</a></li>
+          <li class="d-block d-xl-none"><a href="track-order.html">Track</a></li>
+          <li class="d-block d-xl-none"><a href="#about" data-bs-toggle="modal" data-bs-target="#exampleModal">Enquire Now</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
+  
+      <!-- Buttons for desktop only -->
+      <a class="btn-getstarted d-none d-xl-block" href="/pricing.html">Pricing</a>
+      <a class="btn-getstarted d-none d-xl-block" href="track-order.html">Track</a>
+      <a href="#" class="btn-getstarted d-none d-xl-block" data-bs-toggle="modal" data-bs-target="#exampleModal">Enquire Now</a>
 
-      <a class="btn-getstarted" href="/pricing.html">Pricing </a>
-      <a class="btn-getstarted" href="/login.html">Login/Register</a>
-      <a class="btn-getstarted" href="#about">Track</a>
-      <a class="btn-getstarted" href="#about">Enquire Now</a>
-
+    <a class="btn-getstarted d-none d-xl-block" href="/login.html">
+Get Started<i class="fas fa-arrow-right ms-2"></i>
+</a>
     </div>
   </header>
-
 
   <main class="main">
 
@@ -129,7 +210,7 @@
             <div class="pricing-item">
               <h3>Professional
               </h3>
-              <h4><sup>Rs.</sup>20/500<span> gms</span></h4>
+              <h4><sup>Rs.</sup>24/500<span> gms</span></h4>
               <ul>
                 <li><i class="bi bi-check"></i> <span>1 Ecommerce channel integration</span></li>
                 <li><i class="bi bi-check"></i> <span> Chat, Call and Email Support</span></li>
@@ -168,140 +249,142 @@
 
   
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-
+    <section id="contact" class="contact-section">
       <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class=" section-title" data-aos="fade-up">
         <h2>GET IN TOUCH</h2>
         <p>We are here to assist you anytime. Contact us today!</p>
       </div><!-- End Section Title -->
-
+    
       <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="mb-4" data-aos="fade-up" data-aos-delay="200">
-          <iframe style="border:0; width: 100%; height: 270px;" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d48389.78314118045!2d-74.006138!3d40.710059!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a22a3bda30d%3A0xb89d1fe6bc499443!2sDowntown%20Conference%20Center!5e0!3m2!1sen!2sus!4v1676961268712!5m2!1sen!2sus" frameborder="0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div><!-- End Google Maps -->
-
-        <div class="row gy-4">
-
-          <div class="col-lg-4">
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-              <i class="bi bi-geo-alt flex-shrink-0"></i>
-              <div>
-                <h3>Address</h3>
-                <p>A108 Adam Street, New York, NY 535022</p>
+        
+    
+        <div class="contact-container">
+          <div class="row">
+              
+              <!-- Left Side: Company Details -->
+              <div class="col-lg-6 info-section">
+                  <h2>"Our team is here to help. Contact us for any queries or suggestions."
+                  </h2>
+                  
+                  <div class="contact-detail">
+                    <i class="fas fa-building"></i>
+                    <div>
+                      <h4>Corporate Office</h4>
+                      <p>X-9/38-A, Ground Floor,
+                        Near Moni Baba Mandir,
+                        Delhi – 110053,
+                        India
+                        </p>
+                    </div>
+                  </div>
+                  
+                
+                  
+                  <div class="contact-detail">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                      <h4>Contact:</h4>
+                      <p>+91-9871670388</p>
+                    </div>
+                  </div>
+                  
+                  <div class="contact-detail">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                      <p><a href="mailto:support@shipxpeed.com" >support@shipxpeed.com</a></p>
+                    </div>
+                  </div>
+                  
+                  <div class="contact-detail">
+                    <i class="fas fa-globe"></i>
+                    <div>
+                      <p><a href="https://www.shipxpeed.com" target="_blank">www.shipxpeed.com</a></p>
+                    </div>
+                  </div>
+                   <div class="social-links d-flex justify-content-center justify-content-md-start mt-3">
+                <a href="https://x.com/shipxpeed?s=21"><i class="bi bi-twitter-x"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61574638229993"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com/shipxpeedofficial?igsh=bzR6OG04aG5sdXY2&utm_source=qr"><i class="bi bi-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/shipxpeed/"><i class="bi bi-linkedin"></i></a>
               </div>
-            </div><!-- End Info Item -->
-
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-              <i class="bi bi-telephone flex-shrink-0"></i>
-              <div>
-                <h3>Call Us</h3>
-                <p>+1 5589 55488 55</p>
               </div>
-            </div><!-- End Info Item -->
-
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="500">
-              <i class="bi bi-envelope flex-shrink-0"></i>
-              <div>
-                <h3>Email Us</h3>
-                <p>info@example.com</p>
+      
+              <!-- Right Side: Form -->
+              <div class="col-lg-6 form-container">
+                  <h3 class="form-title">Get Our Discounted Prices!</h3>
+                  <form action="https://themewagon.github.io/OnePage/forms/contact.php" method="post" class="php-email-form">
+                      <div class="form-group">
+                          <label for="name">Name</label>
+                          <input type="text" id="name" name="name" class="form-control" placeholder="Enter Name" required>
+                      </div>
+                      
+                      <div class="form-group">
+                          <label for="email">Email</label>
+                          <input type="email" id="email" name="email" class="form-control" placeholder="Enter Email" required>
+                      </div>
+      
+                      <div class="form-group">
+                          <label for="phone">Phone</label>
+                          <input type="text" id="phone" name="phone" class="form-control" placeholder="Enter Phone" required>
+                      </div>
+      
+                      <div class="form-group">
+                          <label for="purpose">You Are Here For</label>
+                          <select id="purpose" name="purpose" class="form-control">
+                              <option selected>Choose Your Requirements</option>
+                              <option value="logistics">Logistics Solutions</option>
+                              <option value="shipping">Shipping Services</option>
+                              <option value="tracking">Order Tracking</option>
+                          </select>
+                      </div>
+      
+                      <button type="submit" class="form-submit">Submit</button>
+                  </form>
               </div>
-            </div><!-- End Info Item -->
-
           </div>
-
-          <div class="col-lg-8">
-            <form action="https://themewagon.github.io/OnePage/forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
-
-                <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
-                </div>
-
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
-                </div>
-
-              </div>
-            </form>
-          </div><!-- End Contact Form -->
-
         </div>
-
       </div>
-
-    </section><!-- /Contact Section -->
-
-  </main>
-
-  <footer id="footer" class="footer light-background">
-
-    <div class="container footer-top">
-      <div class="row gy-4 justify-content-between">
-        <div class="col-lg-5 col-md-12 footer-about">
-          <a href="index-2.html" class="logo d-flex align-items-center">
-            <img src="./assets/img/newlogo.PNG" alt="">
-          </a>
-          <p><strong>Shipxpeed</strong> is a reliable shipping solutions website that helps you send and track items efficiently.</p>
-          <div class="social-links d-flex mt-4">
-            <a href="#"><i class="bi bi-twitter-x"></i></a>
-            <a href="#"><i class="bi bi-facebook"></i></a>
-            <a href="#"><i class="bi bi-instagram"></i></a>
-            <a href="#"><i class="bi bi-linkedin"></i></a>
-          </div>
+    </section>
+    
+        
+      </main>
+      <footer id="footer" class="footer light-background"  >
+        <h3>
+          Made in India 
+          <img src="https://flagcdn.com/w40/in.png" alt="India Flag" style="width: 24px; height: auto; margin-left: 8px;">
+        </h3>
+           <div class="container copyright text-center mt-4">
+          <p>© <span>Copyright</span>  <span>2025 ShipXpeed Logistics  Pvt. Ltd. All rights reserved.</span></p>
+          <div class="credits">
+            <!-- All the links in the footer should remain intact. -->
+            <!-- You can delete the links only if you've purchased the pro version. -->
+            <!-- Licensing information: https://bootstrapmade.com/license/ -->
+            <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+            <a href="/privacy&policy.html"> Privacy & Policy</a><a href="/refund&cancelation.html">| Refund & Cancellation |
+              <a href="terms&condition.html">  Terms & Conditions</a></div>
         </div>
-
+    
+      </footer>
+      <!-- WhatsApp Floating Icon -->
+    <a
+    href="https://wa.link/fig1tw" 
+    class="whatsapp-float" 
+    target="_blank" 
+    title="Chat with us on WhatsApp"
+    >
+    <i class="fab fa-whatsapp"></i>
+    </a>
+    
+      <!-- Scroll Top -->
+      <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    
+      <!-- Preloader -->
+    <!-- Preloader -->
+    <div id="preloader">
+      <div class="loader"></div>
+    </div>
      
-
-        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
-          <h4>Contact Us</h4>
-          <p> X-9/38-A GROUND FLOOR Delhi  , Near Moni Baba Mandir </p>
-          <p>110053</p>
-          <p>India</p>
-          <p class="mt-4"><strong>Phone:</strong> <span>+919871670388</span></p>
-          <p><strong>Email:</strong> <span> support@Shipxpeed.com</span></p>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span>  <span>2025 Shipxpeed  Logistics LLP. All rights reserved.</span></p>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        <a href="https://bootstrapmade.com/"> Privacy & Policy</a><a href="https://themewagon.com/">| Refund & Cancellation |
-          <a href="https://bootstrapmade.com/">  Terms & Conditions</a></div>
-    </div>
-
-  </footer>
-
-
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>

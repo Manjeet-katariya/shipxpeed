@@ -46,116 +46,120 @@
 </div>
 <!-- [ Pre-loader ] End -->
  <!-- [ Sidebar Menu ] start -->
-<nav class="pc-sidebar">
-  <div class="navbar-wrapper">
+ <nav class="pc-sidebar">
+  <div class="navbar-wrapper ">
     <div class="m-header">
       <a href="index.html" class="b-brand text-primary">
         <!-- ========   Change your logo from here   ============ -->
         <img src="../dashboard-asset//images/newlogo1.PNG" >
       </a>
     </div>
-    <div class="navbar-content">
-      <ul class="pc-navbar p-3">
+    <div class="sidebar border">
+      <ul class="nav flex-column sidebar-menu p-3">
         <!-- Dashboard -->
-        <li class="pc-item">
-          <a href="dashboard.html" class="pc-link">
-            <span class="pc-micon"><i class="ti ti-dashboard"></i></span>
-            <span class="pc-mtext">Dashboard</span>
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link  d-flex justify-content-between">
+            <span><i class="ti ti-dashboard"></i><span class="ms-2">Dashboard</span></span>
           </a>
         </li>
-      
+    
         <!-- Orders -->
-        <li class="pc-item">
-          <a href="orders.html" class="pc-link">
-            <span class="pc-micon"><i class="ti ti-shopping-cart"></i></span>
-            <span class="pc-mtext">Orders</span>
+        <li class="nav-item">
+          <a href="orders.html" class="nav-link d-flex justify-content-between">
+            <span><i class="ti ti-shopping-cart"></i><span class="ms-2">Orders</span></span>
           </a>
         </li>
-      
+    
         <!-- NDR -->
-        <li class="pc-item active">
-          <a href="ndr.html" class="pc-link">
-            <span class="pc-micon"><i class="ti ti-alert-circle"></i></span>
-            <span class="pc-mtext">NDR</span>
+        <li class="nav-item">
+          <a href="ndr.html" class="nav-link active d-flex justify-content-between">
+            <span><i class="ti ti-alert-circle"></i><span class="ms-2">NDR</span></span>
           </a>
         </li>
-      
-        <li class="pc-item pc-hasmenu">
-          <a href="#!" class="pc-link">
-            <span class="pc-micon"><i class="ti ti-wallet"></i></span>
-            <span class="pc-mtext">Billings</span>
-            <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+    
+        <!-- Billings (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#billingMenu" role="button">
+            <span><i class="ti ti-wallet"></i><span class="ms-2">Billings</span></span>
+            <i class="ti ti-chevron-down"></i>
           </a>
-          <ul class="pc-submenu">
-            <li class="pc-subitem"><a class="pc-sublink" href="#!"><i class="ti ti-book"></i> <span class="menu-text ">Passbook</span></a></li>
-            <li class="pc-subitem"><a class="pc-sublink" href="#!"><i class="ti ti-credit-card"></i> <span class="menu-text">COD Remittance</span></a></li>
-            <li class="pc-subitem"><a class="pc-sublink" href="#!"><i class="ti ti-truck"></i> <span class="menu-text">Shipping Charges</span></a></li>
-            <li class="pc-subitem"><a class="pc-sublink" href="#!"><i class="ti ti-receipt"></i> <span class="menu-text">All Recharges</span></a></li>
-            <li class="pc-subitem"><a class="pc-sublink" href="#!"><i class="ti ti-file-invoice"></i> <span class="menu-text">Invoices</span></a></li>
-            <li class="pc-suvitem"><a class="pc-sublink" href="#!"><i class="ti ti-receipt-tax"></i> <span class="menu-text">Credit Receipts</span></a></li>
-          </ul>
+          <div class="collapse" id="billingMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="Passbook.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Passbook</span></a></li>
+              <li><a href="cod-remittance.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">COD Remittance</span></a></li>
+              <li><a href="shipping-charges.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Shipping Charges</span></a></li>
+              <li><a href="all-recharges.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">All Recharges</span></a></li>
+              <li><a href="invoice.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Invoices</span></a></li>
+              <li><a href="credit-receipts.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Credit Receipts</span></a></li>
+            </ul>
+          </div>
         </li>
-        
-      
-        <!-- Tools Dropdown -->
-        <li class="pc-item pc-hasmenu">
-          <a href="#!" class="pc-link">
-            <span class="pc-micon"><i class="ti ti-settings"></i></span>
-            <span class="pc-mtext">Tools</span>
-            <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+    
+        <!-- Tools (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#toolsMenu" role="button">
+            <span><i class="ti ti-settings"></i><span class="ms-2">Tools</span></span>
+            <i class="ti ti-chevron-down"></i>
           </a>
-          <ul class="pc-submenu">
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-calculator"></i> Rate Calculator</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-list"></i> Shipment Price List</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-clock"></i> Activity Logs</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-package"></i> Courier Manage</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-download"></i> Report Download</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-search"></i> Track Order</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-scale"></i> Weight Discrepancy</a></li>
-          </ul>
+          <div class="collapse" id="toolsMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="rate-calculator.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Rate Calculator</span></a></li>
+              <li><a href="shipment-pricelist.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Shipment Price List</span></a></li>
+              <li><a href="activity-logs.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Activity Logs</span></a></li>
+              <li><a href="courier-manage.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Courier Manage</span></a></li>
+              <li><a href="report-download.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Report Download</span></a></li>
+              <li><a href="track-order.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Track Order</span></a></li>
+              <li><a href="weight-discrepancy.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Weight Discrepancy</span></a></li>
+            </ul>
+          </div>
         </li>
-      
-        <!-- Reports Dropdown -->
-        <li class="pc-item pc-hasmenu">
-          <a href="#!" class="pc-link">
-            <span class="pc-micon"><i class="ti ti-file-report"></i></span>
-            <span class="pc-mtext">Reports</span>
-            <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+    
+        <li class="nav-item">
+          <a href="warehouse.html" class="nav-link d-flex justify-content-between">
+            <span><i class="ti ti-building-warehouse"></i><span class="ms-2">Warehouse</span></span>
           </a>
-          <ul class="pc-submenu">
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-file"></i> Shipment Reports</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-file-text"></i> Orders Reports</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-alert-circle"></i> NDR Reports</a></li>
-          </ul>
         </li>
-      
-        
-      
-        <!-- Others Dropdown -->
-        <li class="pc-item pc-hasmenu">
-          <a href="#!" class="pc-link">
-            <span class="pc-micon"><i class="ti ti-dots-circle-horizontal"></i></span>
-            <span class="pc-mtext">Others</span>
-            <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+        <!-- Reports (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#reportsMenu" role="button">
+            <span><i class="ti ti-file-report"></i><span class="ms-2">Reports</span></span>
+            <i class="ti ti-chevron-down"></i>
           </a>
-          <ul class="pc-submenu">
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-link"></i> Order Channels</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-user"></i> Customers</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-package"></i> Products</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-tag"></i> Product HSN</a></li>
-            <li class="pc-item"><a class="pc-link" href="#!"><i class="ti ti-tag"></i> Order Tags</a></li>
-          </ul>
+          <div class="collapse" id="reportsMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="shipment-reports.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Shipment Reports</span></a></li>
+              <li><a href="orders-reports.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Orders Reports</span></a></li>
+              <li><a href="ndr-reports.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">NDR Reports</span></a></li>
+            </ul>
+          </div>
+        </li>
+    
+        <!-- Others (Dropdown) -->
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between" data-bs-toggle="collapse" href="#othersMenu" role="button">
+            <span><i class="ti ti-dots-circle-horizontal"></i><span class="ms-2">Others</span></span>
+            <i class="ti ti-chevron-down"></i>
+          </a>
+          <div class="collapse" id="othersMenu">
+            <ul class="nav flex-column mt-2">
+              <li><a href="order-channels.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Order Channels</span></a></li>
+              <li><a href="customers.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Customers</span></a></li>
+              <li><a href="products.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Products</span></a></li>
+              <li><a href="products-hsn.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Product HSN</span></a></li>
+              <li><a href="order-tags.html" class="nav-link"><i class="ti ti-circle"></i><span class="ms-2">Order Tags</span></a></li>
+            </ul>
+          </div>
         </li>
       </ul>
-      
-      
     </div>
+    
+
   </div>
 </nav>
 <!-- [ Sidebar Menu ] end --> <!-- [ Header Topbar ] start -->
 <header class="pc-header">
-  <div class="header-wrapper"> <!-- [Mobile Media Block] start -->
-<div class="me-auto pc-mob-drp">
+  <div class="header-wrapper "> <!-- [Mobile Media Block] start -->
+<div class="me-auto pc-mob-drp ">
   <ul class="list-unstyled">
     <!-- ======= Menu collapse Icon ===== -->
     <li class="pc-h-item pc-sidebar-collapse">
@@ -197,8 +201,158 @@
   </ul>
 </div>
 <!-- [Mobile Media Block end] -->
-<div class="ms-auto">
-  <ul class="list-unstyled">
+<div class="  d-flex align-items-center">
+   <div class="progress-container">
+    <a class="progress-circle" href="profile.html">
+      25%
+    </a>
+  </div>
+  <div class="header-button-section">
+    <!-- Left Side: Wallet Icon & Balance -->
+    <a href="Passbook.html" class="text-dark">
+      <i class="fas fa-wallet me-2 ms-2"></i> 
+      <span>0 Rupees</span>
+    </a>
+
+    <!-- Right Side: Recharge Button -->
+    <button class="recharge" data-bs-toggle="modal" data-bs-target="#rechargeModal">
+      <i class="fas fa-plus-circle me-2"></i> Recharge
+    </button>
+  </div>
+
+  <div class="menu-icon" data-bs-toggle="offcanvas" data-bs-target="#rightCanvas">
+    ⋮⋮⋮
+</div>  
+<div class="offcanvas offcanvas-end" tabindex="-1" id="rightCanvas">
+  <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Right Sidebar</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+
+      <!-- Progress Circle -->
+      <div class="canvas-progress-container">
+          <a class="canvas-progress-circle" href="profile.html">
+              25%
+          </a>
+      </div>
+
+      <!-- Header Button Section -->
+      <div class="canvas-header-section mt-3 border">
+          <!-- Left Side: Wallet Icon & Balance -->
+          <a href="Passbook.html" class="text-dark text-decoration-none d-flex align-items-center">
+              <i class="fas fa-wallet me-2"></i> 
+              <span>0 Rupees</span>
+          </a>
+
+          <!-- Right Side: Recharge Button -->
+          <button class="canvas-recharge-btn d-flex  rounded" data-bs-toggle="modal" data-bs-target="#rechargeModal">
+              <i class="fas fa-plus-circle"></i> Recharge
+          </button>
+      </div>
+
+      <!-- Quick Actions Dropdown -->
+      <div class="dropdown mt-3">
+          <button class=" quickdropdown dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+              Quick Actions
+          </button>
+          <ul class="dropdown-menu w-100">
+              <li>
+                  <a class="dropdown-item" href="rate-calculator.html" >
+                      <i class="fas fa-plus-circle me-2"></i> Rate calculator
+                  </a>
+              </li>
+              <li>
+                  <a class="dropdown-item" href="tickets.html">
+                      <i class="fas fa-ticket-alt me-2"></i> Ticket
+                  </a>
+              </li>
+              <li>
+                  <a class="dropdown-item" href="add-order.html">
+                      <i class="fas fa-book me-2"></i> Add Order 
+                  </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="track-order.html">
+                    <i class="fas fa-book me-2"></i> Track Order 
+                </a>
+            </li>
+          </ul>
+      </div>
+
+  </div>
+</div>
+<button class="export-btn-ticket" onclick="window.location.href='tickets.html'">Tickets</button>
+  <ul class="">
+
+
+    <li class="dropdown pc-h-item quickaction">
+      <a
+      class="dropdown-toggle   arrow-none me-0 export-btn"
+      data-bs-toggle="dropdown"
+      href="#"
+      role="button"
+      aria-haspopup="false"
+      aria-expanded="false"
+    >
+      <i class="fas fa-bolt me-2"></i> <!-- Icon before text -->
+      Quick Action
+      <i class="fas fa-chevron-down ms-2"></i> <!-- Icon after text -->
+    </a>
+    <div class="dropdown-menu dropdown-notification dropdown-menu-end pc-h-dropdown">
+      <!-- Rate Calculator -->
+      <a href="rate-calculator.html" class="d-flex align-items-center text-decoration-none text-dark mb-2 p-2 border-bottom">
+          <i class="fas fa-calculator me-3 text-primary fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Rate Calculator</h6>
+              <p class="text-muted m-0 small">Calculate your shipping rate</p>
+          </div>
+      </a>
+  
+      <!-- Tickets -->
+      <a href="tickets.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-ticket-alt me-3 text-danger fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Tickets</h6>
+              <p class="text-muted m-0 small">Raise a ticket</p>
+          </div>
+      </a>
+  
+      <!-- Quick Add Order -->
+      <a href="quick-add-order.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-plus-square me-3 text-success fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Quick Add Order</h6>
+              <p class="text-muted m-0 small">Add a new quick order</p>
+          </div>
+      </a>
+  
+      <!-- Add Order -->
+      <a href="add-order.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-box me-3 text-warning fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Add Order</h6>
+              <p class="text-muted m-0 small">Add a new order</p>
+          </div>
+      </a>
+  
+      <!-- Track Order -->
+      <a href="track-order.html" class="d-flex align-items-center text-decoration-none text-dark mb-2  p-2 border-bottom">
+          <i class="fas fa-shipping-fast me-3 text-info fs-4"></i>
+          <div>
+              <h6 class="m-0 fw-bold">Track Order</h6>
+              <p class="text-muted m-0 small">Track current status of your order</p>
+          </div>
+      </a>
+  
+      <!-- View All Link -->
+      <div class="text-center  pt-2">
+          <a href="all-orders.html" class="text-primary fw-bold">View all</a>
+      </div>
+  </div>
+  
+  
+    </li>
     <li class="dropdown pc-h-item">
       <a
         class="pc-head-link dropdown-toggle arrow-none me-0"
@@ -379,7 +533,10 @@
   </ul>
 </div>
  </div>
+ 
 </header>
+
+
 <!-- [ Header ] end -->
 
 
@@ -406,117 +563,121 @@
     
        
     </div>
-<div class=" mt-4">
-  <div class="bg-white rounded shadow-sm ">
-      <!-- Top Bar with Date Input, Filter, and Settings -->
-      <div class="d-flex align-items-center mb-3 p-3">
-      
-              <input type="text" name="datetimes" class="form-control w-25" placeholder="Select Date" >
-              <i class="ms-3" data-feather="filter" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample"></i>
-      
-
-          <!-- Settings Dropdown -->
-          <div class="d-flex float-end">
-            <div class="dropdown">
-                <i data-feather="settings" role="button" data-bs-toggle="dropdown" aria-expanded="false" class="float-end"></i>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li><a class="dropdown-item" href="#">Profile Settings</a></li>
-                    <li><a class="dropdown-item" href="#">Table Preferences</a></li>
-                    <li><a class="dropdown-item" href="#">Logout</a></li>
-                </ul>
-            </div>
-        </div>
+   
+    <div class=" mt-4">
+      <div class="bg-white rounded shadow-sm p-3">
+          
+    <!-- Top Bar -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
         
+      <!-- Left: Filter Icon & Date Input -->
+      <div class="d-flex align-items-center gap-2">
+          <i class="fas fa-filter filter-icon" data-bs-toggle="offcanvas" href="#offcanvasExample"></i>
+          <input type="text" id="daterange" class="form-control date-input" placeholder="Select Date Range">
       </div>
-
-      <!-- Offcanvas Sidebar -->
-      <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
-          <div class="offcanvas-header">
-              <h5 class="offcanvas-title" id="offcanvasExampleLabel">Filters</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    
+      <!-- Right: Icons (Settings, Refresh, Download, Width Setting) -->
+      <div class="d-flex align-items-center gap-3">
+          <!-- Refresh Icon -->
+          <i class="fas fa-sync-alt refresh-icon" title="Refresh"></i>
+    
+          <!-- Download Icon -->
+          <i class="fas fa-download download-icon" title="Download"></i>
+    
+        
+    
+          <!-- Settings Dropdown -->
+          <div class="dropdown">
+              <i class="fas fa-cog settings-icon" data-bs-toggle="dropdown"></i>
+              <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" href="#">Profile Settings</a></li>
+                  <li><a class="dropdown-item" href="#">Table Preferences</a></li>
+                  <li><a class="dropdown-item" href="#">Logout</a></li>
+              </ul>
           </div>
-          <div class="offcanvas-body">
-              <p>Use filters to refine your results.</p>
-              <div class="dropdown mt-3">
-                  <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                      Select Option
-                  </button>
-                  <ul class="dropdown-menu">
+      </div>
+    </div>
+    
+    
+          <!-- Offcanvas Sidebar (Filters) -->
+          <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample">
+              <div class="offcanvas-header">
+                  <h5 class="offcanvas-title">Filters</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+              </div>
+              <div class="offcanvas-body">
+                  <p>Use filters to refine your results.</p>
+                  <button class="btn btn-secondary dropdown-toggle w-100" data-bs-toggle="dropdown">Select Option</button>
+                  <ul class="dropdown-menu w-100">
                       <li><a class="dropdown-item" href="#">Option 1</a></li>
                       <li><a class="dropdown-item" href="#">Option 2</a></li>
                       <li><a class="dropdown-item" href="#">Option 3</a></li>
                   </ul>
               </div>
           </div>
+    
+          <!-- Responsive Table -->
+          <div class="table-responsive">
+              <table class="table table-bordered table-hover text-center">
+                  <thead class="table-dark">
+                      <tr>
+                          <th>Order Date</th>
+                          <th>Order Details</th>
+                          <th>Product Details</th>
+                          <th>Package Details</th>
+                          <th>Payment</th>
+                          <th>Shipping</th>
+                          <th>Pickup Address</th>
+                          <th>Action</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr>
+                          <td>2025-03-18</td>
+                          <td>#123456</td>
+                          <td>iPhone 14 Cover</td>
+                          <td>Custom Print</td>
+                          <td><span class="badge bg-success">Paid</span></td>
+                          <td>UPS Express</td>
+                          <td>New York, USA</td>
+                          <td><button class="btn btn-primary btn-sm">View</button></td>
+                      </tr>
+                      <tr>
+                          <td>2025-03-17</td>
+                          <td>#654321</td>
+                          <td>Samsung S22 Cover</td>
+                          <td>Matte Finish</td>
+                          <td><span class="badge bg-warning text-dark">Pending</span></td>
+                          <td>DHL</td>
+                          <td>Los Angeles, USA</td>
+                          <td><button class="btn btn-primary btn-sm">View</button></td>
+                      </tr>
+                      <tr>
+                          <td>2025-03-16</td>
+                          <td>#789012</td>
+                          <td>Google Pixel 7 Case</td>
+                          <td>Glossy Print</td>
+                          <td><span class="badge bg-success">Paid</span></td>
+                          <td>FedEx</td>
+                          <td>Chicago, USA</td>
+                          <td><button class="btn btn-primary btn-sm">View</button></td>
+                      </tr>
+                  </tbody>
+              </table>
+          </div>
+    
+          <!-- Pagination -->
+          <nav class="d-flex justify-content-end mt-3">
+              <ul class="pagination">
+                  <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                  <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                  <li class="page-item"><a class="page-link" href="#">Next</a></li>
+              </ul>
+          </nav>
       </div>
-
-      <!-- Table -->
-      <div class="table-responsive">
-          <table class="table table-bordered table-hover">
-              <thead class="table-dark text-center">
-                  <tr>
-                      <th>Order Date</th>
-                      <th>Order Details</th>
-                      <th>Product Details</th>
-                      <th>Package Details</th>
-                      <th>Payment</th>
-                      <th>Shipping Details</th>
-                      <th>Pickup Address</th>
-                      <th>Action</th>
-                  </tr>
-              </thead>
-              <tbody class="text-center">
-                  <tr>
-                      <td>2025-03-18</td>
-                      <td>#123456</td>
-                      <td>iPhone 14 Cover</td>
-                      <td>Custom Print</td>
-                      <td>Paid</td>
-                      <td>UPS Express</td>
-                      <td>New York, USA</td>
-                      <td><button class="btn btn-primary btn-sm">View</button></td>
-                  </tr>
-                  <tr>
-                      <td>2025-03-17</td>
-                      <td>#654321</td>
-                      <td>Samsung S22 Cover</td>
-                      <td>Matte Finish</td>
-                      <td>Pending</td>
-                      <td>DHL</td>
-                      <td>Los Angeles, USA</td>
-                      <td><button class="btn btn-primary btn-sm">View</button></td>
-                  </tr>
-                  <tr>
-                      <td>2025-03-16</td>
-                      <td>#789012</td>
-                      <td>Google Pixel 7 Case</td>
-                      <td>Glossy Print</td>
-                      <td>Paid</td>
-                      <td>FedEx</td>
-                      <td>Chicago, USA</td>
-                      <td><button class="btn btn-primary btn-sm">View</button></td>
-                  </tr>
-              </tbody>
-          </table>
-      </div>
-
-      <!-- Pagination (Bottom Right) -->
-      <nav class="d-flex justify-content-end mt-3">
-          <ul class="pagination">
-              <li class="page-item disabled">
-                  <a class="page-link" href="#" tabindex="-1">Previous</a>
-              </li>
-              <li class="page-item"><a class="page-link" href="#">1</a></li>
-              <li class="page-item"><a class="page-link" href="#">2</a></li>
-              <li class="page-item"><a class="page-link" href="#">3</a></li>
-              <li class="page-item">
-                  <a class="page-link" href="#">Next</a>
-              </li>
-          </ul>
-      </nav>
-  </div>
-</div>
-     
+    </div>
     </div>
   </div>
   <!-- [ Main Content ] end -->
@@ -532,6 +693,57 @@
       </div>
     </div>
   </footer>
+   <!-- Recharge Modal -->
+   <div class="modal fade" id="rechargeModal" tabindex="-1" aria-labelledby="rechargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="rechargeModalLabel">Recharge Wallet</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <!-- Amount Input -->
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">Amount <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="amount" placeholder="Enter amount">
+                    </div>
+
+                    <!-- Quick Amount Buttons -->
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button type="button" class="btn btn-outline-primary">+1000</button>
+                        <button type="button" class="btn btn-outline-primary">+2000</button>
+                        <button type="button" class="btn btn-outline-primary">+5000</button>
+                        <button type="button" class="btn btn-outline-primary">+10000</button>
+                        <button type="button" class="btn btn-outline-primary">+20000</button>
+                    </div>
+
+                    <!-- Promo Code Input -->
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="Enter your code">
+                        <button class="btn btn-primary">Apply</button>
+                    </div>
+
+                    <!-- View Promo Codes -->
+                    <div class="mb-3">
+                        <a href="#" class="text-primary text-decoration-none" data-bs-toggle="collapse" data-bs-target="#promoCodes">
+                            View Available Promo Codes <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div id="promoCodes" class="collapse mt-2">
+                            <p>No promo codes available.</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary">Recharge</button>
+            </div>
+        </div>
+    </div>
+</div>
 
   <!-- [Page Specific JS] start -->
   <script src="../dashboard-asset/js/plugins/apexcharts.min.js"></script>
@@ -545,34 +757,7 @@
   <script src="../dashboard-asset/js/pcoded.js"></script>
   <script src="../dashboard-asset/js/plugins/feather.min.js"></script>
 
-  
-  <script>
-    $(function() {
-      $('input[name="datetimes"]').daterangepicker({
-        timePicker: true,
-        startDate: moment().startOf('hour'),
-        endDate: moment().startOf('hour').add(32, 'hour'),
-        locale: {
-          format: 'M/DD hh:mm A'
-        }
-      });
-    });
 
-    function setActive(button) {
-        let parentGroup = button.parentElement;
-        parentGroup.querySelectorAll('.btn').forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-    }
-
-    // Ensure first button of NDR Actions is active on page load
-    document.addEventListener("DOMContentLoaded", function () {
-        let firstNdrButton = document.querySelector('.btn-group-container:first-child .btn');
-        if (firstNdrButton) {
-            firstNdrButton.classList.add('active');
-        }
-    });
-    </script>
-  
   
   <script>layout_change('light');</script>
   
